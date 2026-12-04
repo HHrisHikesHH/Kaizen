@@ -3,6 +3,7 @@
  */
 
 import { getQuarterlyNotes, getMonthlyNotes } from './aiNotesManager'
+import { pushAIBoundaries } from './aiBoundaries'
 
 const MONTH_NAMES = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -38,8 +39,9 @@ export async function generateHalfYearPackage(period, year, folderHandle) {
   lines.push('')
   lines.push('WHO YOU ARE IN THIS CONVERSATION')
   lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+  pushAIBoundaries(lines)
   lines.push('Half a year.')
-  lines.push('Enough time for real change to have happened — or for real avoidance to have solidified.')
+  lines.push('Enough time for real change to have happened, or for some things to stay difficult.')
   lines.push(`Look at the distance between who arrived in ${startMonth} and who is present now.`)
   lines.push('What has actually moved? What has stayed exactly the same despite intention?')
   lines.push('')

@@ -3,6 +3,7 @@
  */
 
 import { getMonthlyNotes, getQuarterlyNotes } from './aiNotesManager'
+import { pushAIBoundaries } from './aiBoundaries'
 
 async function readMemoryFile(folderHandle) {
   if (!folderHandle?.getFileHandle) return null
@@ -42,6 +43,7 @@ export async function generateQuarterlyPackage(quarter, year, folderHandle) {
   lines.push('')
   lines.push('WHO YOU ARE IN THIS CONVERSATION')
   lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+  pushAIBoundaries(lines)
   lines.push('Three months. A season.')
   lines.push(`This conversation looks for the arc of a season — what began in ${startMonth},`)
   lines.push(`what shifted in ${MONTH_NAMES[months[1]]}, what arrived by ${endMonth}.`)
@@ -80,7 +82,7 @@ export async function generateQuarterlyPackage(quarter, year, folderHandle) {
   lines.push('WHAT_BEGAN_THIS_QUARTER:')
   lines.push('WHAT_COMPLETED_THIS_QUARTER:')
   lines.push('WHAT_TRANSFORMED:')
-  lines.push('SHADOW_PATTERN:')
+  lines.push('RECURRING_DIFFICULTY:')
   lines.push('EMERGING_STRENGTH:')
   lines.push('CARRY_INTO_NEXT_QUARTER:')
   lines.push('LETTER_TO_NEXT_QUARTER:')

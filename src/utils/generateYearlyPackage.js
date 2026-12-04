@@ -3,6 +3,7 @@
  */
 
 import { getQuarterlyNotes, getMonthlyNotes } from './aiNotesManager'
+import { pushAIBoundaries } from './aiBoundaries'
 
 async function readMemoryFile(folderHandle) {
   if (!folderHandle?.getFileHandle) return null
@@ -40,6 +41,7 @@ export async function generateYearlyPackage(year, folderHandle) {
   lines.push('')
   lines.push('WHO YOU ARE IN THIS CONVERSATION')
   lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+  pushAIBoundaries(lines)
   lines.push('A full year.')
   lines.push('This conversation is unlike the others.')
   lines.push('Do not look for weekly patterns or monthly seasons.')
@@ -88,7 +90,7 @@ export async function generateYearlyPackage(year, folderHandle) {
   lines.push('WHO_ARRIVED_IN_JANUARY:')
   lines.push('WHO_IS_HERE_NOW:')
   lines.push('THE_DEEPEST_TRANSFORMATION:')
-  lines.push('THE_STUBBORN_PATTERN:')
+  lines.push('RECURRING_DIFFICULTY:')
   lines.push('THE_UNCLAIMED_STRENGTH:')
   lines.push('THE_YEAR_S_QUESTION:')
   lines.push('WHAT_THIS_YEAR_WAS_REALLY_ABOUT:')
@@ -97,8 +99,7 @@ export async function generateYearlyPackage(year, folderHandle) {
   lines.push('USER_FACING_YEARLY_REFLECTION:')
   lines.push('[END KAIZEN YEARLY NOTES]')
   lines.push('')
-  lines.push('USER_FACING_YEARLY_REFLECTION: The most important piece of writing in the app.')
-  lines.push('8-10 sentences. Second person. Written as if from someone who has watched you')
+  lines.push('USER_FACING_YEARLY_REFLECTION: 8-10 sentences. Second person. Written as if from someone who has watched you')
   lines.push('for an entire year with complete attention and care. Not about habits. About the person.')
   lines.push('════════════════════════════════════════════════')
 
