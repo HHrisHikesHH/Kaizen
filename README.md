@@ -1,112 +1,101 @@
-# Kaizen
+<p align="center">
+  <img src="assets/diya.gif" alt="A diya being lit" width="400">
+</p>
 
-![Diya](assets/diya.gif)
+<h1 align="center">Kaizen</h1>
 
-Kaizen is not a habit tracker. It is a digital ashram — a sacred daily ritual space for self-transformation through observation, reflection, and presence. The name comes from the Japanese philosophy of continuous improvement: small steps, every day, compounding into profound change. The deeper inspiration is the introspective practices of those who conquered themselves by observing themselves honestly — Buddha, Marcus Aurelius, Miyamoto Musashi, Swami Vivekananda. This app is not about crushing goals. It is about becoming unshakable, through awareness, not force.
+<p align="center">
+  <em>See your days clearly. Understand what shapes them.<br>
+  Choose your next small step deliberately, without shame.</em>
+</p>
 
----
-
-## How to reach the app
-
-**Live app (use this URL):**
-
-**https://hhrishikeshh.github.io/Kaizen/**
-
-- Use **Chrome** (desktop). The app stores all data locally on your device using a folder you choose; this requires a browser feature only Chrome supports. On unsupported browsers you will see a message asking you to open the page in Chrome.
-- On mobile you will see a notice; you can continue anyway, but folder selection and full experience are designed for desktop Chrome.
-
----
-
-## Step-by-step: how to use Kaizen
-
-### First time only
-
-1. **Open the app**  
-   Go to [https://hhrishikeshh.github.io/Kaizen/#/](https://hhrishikeshh.github.io/Kaizen/#/) in Chrome.
-
-2. **Onboarding**  
-   - Read the welcome screen → **continue**.  
-   - **Choose a folder** where your data will live (journal, habits, reflections). Everything stays on your device; nothing is sent to a server.  
-   - Confirm the “one night at a time” screen → **continue**.  
-   You only do this once (unless you reconnect a different folder later in Settings).
-
-3. **Light the diya**  
-   A short diya (lamp) animation plays. When it ends, you enter the main app.
-
-### Every night (the daily ritual)
-
-4. **Open the app**  
-   Same URL. If you already chose a folder, the diya may play briefly, then you land on **Home**.
-
-5. **On Home — do your ritual in order (top to bottom):**  
-   - **Date and quote** — Set the tone.  
-   - **Habit cards** — Log the day honestly: **Nourishment** (eating), **Movement**, **Reading**, **Meditation**, **Journaling**. Tap each to mark how it went (or skip). No judgment; observation only.  
-   - **Today’s intentions** — If you set intentions for today on the **Plan** page, they appear here. Check them off as you complete or acknowledge them.  
-   - **Last week’s reflection** — If you did a Sunday session, a short reflection card may appear; read it as you like.  
-   - **Nightly journal** — Write in your own words. A rotating prompt is shown. Aim for a few honest lines (the app encourages a minimum of ~20 words).  
-   - **Closing** — Choose how you feel (e.g. at peace, grateful, heavy) or type your own. Enter **one word for today**. Then click **“The day is complete. Rest now. →”**.
-
-6. **End of session**  
-   The diya extinguishes and the screen locks until the next day. You’re done. Close the tab and rest.
-
-### Other pages (sidebar)
-
-- **Habits** — View the last 28 days of habit and journal presence. Log today’s habits on **Home**; this page is for looking back.  
-- **Plan** — Set **weekly intentions** by day (Monday–Sunday). These show up on Home as “Today’s intentions.” Use previous/next week to plan or review.  
-- **Sunday** — For your **weekly AI reflection**. On Sundays you can copy a “package” of your week’s data, paste it into an AI (e.g. Claude), have a conversation, then paste back the session notes and a short reflection. The app stores that and can show it on Home.  
-- **Growth** — Presence over time, journal arc, closing-words river, and **monthly / quarterly / half-year / yearly** cycles. Generate a package for a period, reflect with AI, paste back notes to build a longitudinal view.  
-- **Settings** — Download a **backup** of your data, set your **name** (so the AI can address you), or **reconnect** a different folder.
+<p align="center">
+  <a href="https://hhrishikeshh.github.io/Kaizen/"><b>Open Kaizen →</b></a>
+  &nbsp;·&nbsp; desktop Chrome &nbsp;·&nbsp; your data stays in a folder on your computer
+</p>
 
 ---
 
-## Using Kaizen to its full potential
+Kaizen is a quiet nightly ritual. You light a diya, close the day at whatever depth fits, and once a week you look back at what happened. There are no streaks, scores or notifications. Nothing is sent to a server.
 
-- **Do it once a day, ideally at night.** The design is for a single, focused session: light the diya, log the day, write a few lines, close. Consistency matters more than length.
+The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaizen works the same way: you don't fight your habits, you watch them honestly, and over time they lose their hold.
 
-- **Be honest, not performative.** The habit toggles and journal are for you. The value is in seeing yourself clearly, not in “perfect” streaks.
+## What Kaizen is, and isn't
 
-- **Use weekly intentions (Plan).** Set a few intentions per week. They appear on Home so you can tick them as you go. They work as a compass, not a to-do list.
+| Kaizen is | Kaizen isn't |
+|---|---|
+| A few minutes each night to close the day | A habit tracker with streaks |
+| A weekly look back at your own words | A productivity dashboard or a score |
+| Local files in a folder you choose | A cloud service holding your journal |
+| An optional handoff to an AI you choose, by copy and paste | A chatbot inside the app |
+| A practice for reflection | Therapy, diagnosis or crisis support |
 
-- **Do the Sunday ritual.** Every Sunday, open **Sunday**, copy the week’s package, paste it into Claude (or another AI), have a reflection conversation, then paste back the session notes and a short user-facing reflection. That reflection can show on Home and in Growth.
+## The rhythm
 
-- **Use Growth for longer cycles.** When you’re ready, use **Growth** to generate monthly, quarterly, half-year, or yearly packages. Reflect with AI, paste back the notes. Over time you get a clearer picture of patterns and growth.
+<p align="center">
+  <img src="docs/images/cycle.svg" alt="The Kaizen cycle: Observe, Understand and Align, Act, Review" width="760">
+</p>
 
-- **Back up your folder.** In **Settings**, use “Download backup” regularly. Your data lives only in the folder you chose; a backup keeps it safe.
+| When | Where | What you do |
+|---|---|---|
+| **Every night**, 2–15 min | **Home** | Light the diya. Log the habits you did, pick a mood, write a closing word, journal if you want. Press **"The day is complete. Rest now."** The day then rests until tomorrow. |
+| **Each week** | **Plan** | Set a few intentions for each day. They appear on Home as a compass, not a to-do list. |
+| **Sunday** | **Sunday** | Copy the week's package, reflect with an AI such as Claude, and paste its closing notes back. The reflection appears on Home during the week. |
+| **Each season** | **Growth** | Monthly, quarterly, half-year and yearly reviews, each built on the ones before it. |
 
-- **Name yourself in Settings.** Enter your name so that when you use the AI (e.g. Sunday or Growth), it can address you and feel more personal.
+## Getting the most from it
 
-- **Keep the ritual small.** A few minutes of honest logging and a short journal entry are enough. The diya doesn’t fight the dark; it just burns. Let the practice compound over time.
+- **Closing is the practice.** A close with nothing filled in is a complete, valid day. Writing, moods and habits are optional depth.
+- **Log what you did, not what you hoped.** An unlogged habit means *unknown*, not failure.
+- **Don't skip Sundays if you want the long view.** The Sunday page opens on Sundays. A month's review unlocks after **four completed Sunday sessions** in that month, and the seasonal reviews build on the monthly ones.
+- **Read the package before you paste it.** It currently includes your full journal entries for the week and your name if you set one. Remove anything you'd rather not share. Choosing what to share is the next thing being built.
+- **Back up.** *Settings → Download backup* gives you a ZIP of everything. Your folder is the only copy.
+- **Come back without guilt.** There's no backlog to catch up on. Open the app and close tonight.
+
+## Your data stays yours
+
+- **Local-first.** Kaizen stores plain JSON files in a folder you choose, through Chrome's File System Access API. The app makes no network requests with your data. There's no account, server or analytics.
+- **You can read everything.** Daily entries live in `YYYY/MM/`, weekly plans and summaries in `YYYY/`, and AI notes in `AI_notes/`. All are ordinary files.
+- **AI is manual and optional.** Nothing reaches an AI unless you copy it and paste it yourself. Every package tells the AI it is *"a careful, curious reflection partner, not a therapist or teacher"*, that a missing record can mean rest, illness or simply not logging, and to point you to real support if you describe a risk of harm.
+- **Moving computers:** unzip a backup and choose that folder in *Settings*.
+
+## Getting started
+
+1. Open **<https://hhrishikeshh.github.io/Kaizen/>** in **desktop Chrome**. Other browsers show a notice, because they don't support choosing a folder.
+2. Read the welcome, then **choose a folder** for your records. An empty folder or an unzipped backup both work.
+3. Watch the diya light, and close your first day.
+
+<p align="center">
+  <img src="docs/images/diya.jpg" alt="A clay diya glowing on a stone pedestal" width="70%">
+</p>
+
+## Where it's going
+
+Kaizen is being reshaped around one promise: help you see clearly and act deliberately, in a way you increasingly carry yourself. The next steps, in order:
+
+1. **Visible AI notes.** Everything an AI wrote about you, shown in the app.
+2. **Choose what to share.** A preview of each package, private days, and journals opted in one day at a time.
+3. **Daily depths and rest.** A quiet close, a quick close or a deep one, and a "let today pass" option.
+4. **A self-led weekly review.** It works without AI, from Sunday through the following Saturday.
+5. **One small experiment a week.** An "if … then I will …" step, reviewed the next week without a grade.
+
+The reasoning and the decisions behind it are in [`docs/product-foundation.md`](docs/product-foundation.md).
+
+## For developers
+
+React 18 + Vite, no backend.
+
+```bash
+npm install
+npm run dev        # local dev server
+npm test           # unit tests in three timezones (Asia/Kolkata, America/Los_Angeles, Pacific/Auckland)
+npm run build      # production build to dist/
+```
+
+- **CI** runs the tests and the build on every pull request and every push to `main`.
+- **Deploy:** every push to `main` publishes to GitHub Pages.
+- **Docs:** [`docs/product-foundation.md`](docs/product-foundation.md) covers the philosophy, roadmap and decisions. [`docs/date-handling.md`](docs/date-handling.md) covers local dates, ISO weeks and legacy week files.
 
 ---
 
-**The Diya**
-
-The central metaphor is a diya — a small clay oil lamp. It does not fight darkness. It simply burns, warm and steady, and in its presence darkness naturally recedes. The app works the same way. You do not fight your bad habits. You observe them in the light of awareness, and slowly they lose their power.
-
----
-
-**The Ritual**
-
-The app is meant to be used once a day — ideally at night, like a monk concluding his day in the dim light of a cave. You light the diya, log a few honest things about your day (eating, reading, meditation, journaling, movement), write in your journal with rotating reflective prompts, and close. The diya extinguishes. It will light again tomorrow. This nightly ritual — small, honest, consistent — is the practice. The data and AI insights are byproducts of showing up.
-
----
-
-**What You Are Building**
-
-Over time you build a longitudinal portrait of yourself. Weekly planning becomes intentional living, not productivity hustle. An AI companion meets you every Sunday — fully briefed on the week’s data and its own private notes from past sessions — to help you reflect, recognize patterns, and deepen self-awareness. Monthly, quarterly, half-yearly, and yearly reflection cycles let the view widen. Progress compounds: the system tracks not just what you did, but how your awareness itself is growing.
-
----
-
-**Who This Is For**
-
-Someone ready to look honestly at themselves. Not someone seeking hacks or shortcuts, but someone willing to sit with what is true.
-
----
-
-**A Note on the AI**
-
-Every Sunday, the AI companion (powered by Claude) meets you for a session. It receives the week’s data and a private set of notes it has kept from your past conversations — a schema handoff that lets it remember who you are and how you have been changing. In plain terms: it shows up knowing you. The aim is not to manage you but to help you see yourself more clearly.
-
----
-
-The diya is lit. The cave is quiet. When you are ready, sit down, light it once, and begin.
+<p align="center"><em>The diya is lit. When you're ready, sit down and close the day.</em></p>

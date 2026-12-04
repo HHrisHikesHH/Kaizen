@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="t d">
+  <title id="t">The Kaizen cycle</title>
+  <desc id="d">Observe, nightly close. Understand and Align, weekly review. Act, one small step. Review, next week and each season. Then back to Observe.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f6a540" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f6a540" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b8863f"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" rx="18" fill="#141110"/>
+  <circle cx="450" cy="180" r="120" fill="url(#glow)"/>
+  <ellipse cx="450" cy="180" rx="300" ry="115" fill="none" stroke="#3a2f26" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="450" y="172" font-size="22" fill="#f3d9a6">one night</text>
+    <text x="450" y="200" font-size="22" fill="#f3d9a6">at a time</text>
+
+    <g>
+      <rect x="370" y="22" width="160" height="62" rx="12" fill="#1f1915" stroke="#b8863f"/>
+      <text x="450" y="50" font-size="20" fill="#f6c37a">Observe</text>
+      <text x="450" y="72" font-size="13" fill="#a8977f" font-family="Helvetica, Arial, sans-serif">close the day</text>
+    </g>
+    <g>
+      <rect x="680" y="149" width="190" height="62" rx="12" fill="#1f1915" stroke="#b8863f"/>
+      <text x="775" y="177" font-size="20" fill="#f6c37a">Understand · Align</text>
+      <text x="775" y="199" font-size="13" fill="#a8977f" font-family="Helvetica, Arial, sans-serif">weekly review</text>
+    </g>
+    <g>
+      <rect x="370" y="276" width="160" height="62" rx="12" fill="#1f1915" stroke="#b8863f"/>
+      <text x="450" y="304" font-size="20" fill="#f6c37a">Act</text>
+      <text x="450" y="326" font-size="13" fill="#a8977f" font-family="Helvetica, Arial, sans-serif">one small step</text>
+    </g>
+    <g>
+      <rect x="30" y="149" width="190" height="62" rx="12" fill="#1f1915" stroke="#b8863f"/>
+      <text x="125" y="177" font-size="20" fill="#f6c37a">Review</text>
+      <text x="125" y="199" font-size="13" fill="#a8977f" font-family="Helvetica, Arial, sans-serif">next week · each season</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#b8863f" stroke-width="2" marker-end="url(#a)">
+    <path d="M540 60 Q700 70 760 140"/>
+    <path d="M760 220 Q700 295 540 305"/>
+    <path d="M360 305 Q200 295 140 220"/>
+    <path d="M140 140 Q200 70 360 60"/>
+  </g>
+</svg>
