@@ -4,6 +4,8 @@
  * plan; nothing here is editable, merged or written back.
  */
 
+import { describeLegacySummary } from '../utils/legacySummaryView'
+
 function weekLabel({ isoYear, isoWeek }) {
   return `week ${isoWeek} of ${isoYear}`
 }
@@ -67,11 +69,39 @@ export function LegacyWeekRecords({ compat, dayNames }) {
         )
       })}
 
-      {legacySummaries.length > 0 && (
-        <p className="plan-page__legacy-note">
-          Weekly summary also kept at {legacySummaries.map((r) => r.path).join(', ')}.
-        </p>
-      )}
+      {legacySummaries.map(describeLegacySummary).map((s) => (
+        <div key={s.path} className="plan-page__legacy-record">
+          <p className="plan-page__legacy-path">{s.path}</p>
+          {!s.readable && (
+            <p className="plan-page__legacy-note">This weekly summary could not be read.</p>
+          )}
+          {s.readable && (
+            <>
+              <p className="plan-page__legacy-note">
+                Weekly summary saved by an earlier version. It describes {s.covers}, not necessarily this week.
+              </p>
+              {(s.daysClosed !== null || s.reflectionsWritten !== null) && (
+                <p className="plan-page__legacy-note">
+                  {[
+                    s.daysClosed !== null && `Days closed: ${s.daysClosed}`,
+                    s.reflectionsWritten !== null && `Reflections written: ${s.reflectionsWritten}`,
+                  ].filter(Boolean).join(' · ')}
+                </p>
+              )}
+              {s.days.map((d) => (
+                <div key={d.day} className="plan-page__legacy-day">
+                  <span className="plan-page__legacy-day-name">{d.day}</span>
+                  <ul className="plan-page__legacy-list">
+                    <li className="plan-page__legacy-item">
+                      {[d.mood, d.closingWord].filter(Boolean).join(' · ')}
+                    </li>
+                  </ul>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+      ))}
     </section>
   )
 }
