@@ -11,7 +11,8 @@ const FIELD_TO_KEY = {
   WHO_ARRIVED_IN_JANUARY: 'whoArrivedInJanuary',
   WHO_IS_HERE_NOW: 'whoIsHereNow',
   THE_DEEPEST_TRANSFORMATION: 'theDeepestTransformation',
-  THE_STUBBORN_PATTERN: 'theStubbornPattern',
+  RECURRING_DIFFICULTY: 'theStubbornPattern',
+  THE_STUBBORN_PATTERN: 'theStubbornPattern', // label used before v0.2 wording; still accepted
   THE_UNCLAIMED_STRENGTH: 'theUnclaimedStrength',
   THE_YEAR_S_QUESTION: 'theYearsQuestion',
   WHAT_THIS_YEAR_WAS_REALLY_ABOUT: 'whatThisYearWasReallyAbout',

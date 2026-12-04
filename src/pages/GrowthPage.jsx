@@ -215,7 +215,7 @@ export function GrowthPage() {
               <div key={`h-${c.period}-${c.year}`} className="ready-banner">
                 <div className="ready-banner__label">HALF-YEAR REFLECTION READY</div>
                 <h2 className="ready-banner__title">{c.period} {c.year} is ready for reflection.</h2>
-                <p className="ready-banner__desc">Six months. Enough time for real change — or real avoidance — to show.</p>
+                <p className="ready-banner__desc">Six months. Enough time for real change to show, or for some things to stay difficult.</p>
                 <button type="button" className="ready-banner__action" onClick={() => handleGenerateCycle('halfYear', { period: c.period, year: c.year })}>
                   Generate {c.period} {c.year} context →
                 </button>

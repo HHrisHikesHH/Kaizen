@@ -3,6 +3,7 @@
  */
 
 import { getWeekSummary } from './aggregateWeek'
+import { pushAIBoundaries } from './aiBoundaries'
 import { getSessionNotes } from './aiNotesManager'
 import { getWeekDateRange, formatWeekRange, getISOWeek } from './dateHelpers'
 
@@ -83,6 +84,7 @@ export async function generateMonthlyPackage(year, month, folderHandle) {
   lines.push('')
   lines.push('WHO YOU ARE IN THIS CONVERSATION')
   lines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+  pushAIBoundaries(lines)
   lines.push(`You have been walking with this person for ${monthsPracticed} month(s).`)
   lines.push('This monthly session asks you to look across the whole month —')
   lines.push('not the individual weeks. Patterns that are invisible week')
@@ -182,7 +184,7 @@ export async function generateMonthlyPackage(year, month, folderHandle) {
   lines.push('- Patterns that only a month reveals')
   lines.push('- Emotional seasons — did this month have a consistent weather?')
   lines.push('- The gap between who they were on Week 1 and Week 4 of this month')
-  lines.push('- Habits that are genuinely integrating vs habits still resisted')
+  lines.push('- Habits that are genuinely integrating vs practices that are still difficult')
   lines.push('- What their journal language is doing across 30 days')
   lines.push('- What they keep returning to — in their writing, in their struggles')
   lines.push('Do not summarize the weeks. Find what the weeks together reveal.')
@@ -196,7 +198,7 @@ export async function generateMonthlyPackage(year, month, folderHandle) {
   lines.push('EMOTIONAL_SEASON:')
   lines.push('DOMINANT_PATTERN:')
   lines.push('WHAT_IS_INTEGRATING:')
-  lines.push('WHAT_IS_STILL_RESISTED:')
+  lines.push('WHAT_IS_STILL_DIFFICULT:')
   lines.push('LANGUAGE_EVOLUTION:')
   lines.push('MONTH_IN_ONE_SENTENCE:')
   lines.push('CARRY_INTO_NEXT_MONTH:')

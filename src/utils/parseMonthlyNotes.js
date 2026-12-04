@@ -11,7 +11,8 @@ const FIELD_TO_KEY = {
   EMOTIONAL_SEASON: 'emotionalSeason',
   DOMINANT_PATTERN: 'dominantPattern',
   WHAT_IS_INTEGRATING: 'whatIsIntegrating',
-  WHAT_IS_STILL_RESISTED: 'whatIsStillResisted',
+  WHAT_IS_STILL_DIFFICULT: 'whatIsStillResisted',
+  WHAT_IS_STILL_RESISTED: 'whatIsStillResisted', // label used before v0.2 wording; still accepted
   LANGUAGE_EVOLUTION: 'languageEvolution',
   MONTH_IN_ONE_SENTENCE: 'monthInOneSentence',
   CARRY_INTO_NEXT_MONTH: 'carryIntoNextMonth',

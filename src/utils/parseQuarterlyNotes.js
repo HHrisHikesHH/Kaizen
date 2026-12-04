@@ -12,7 +12,8 @@ const FIELD_TO_KEY = {
   WHAT_BEGAN_THIS_QUARTER: 'whatBeganThisQuarter',
   WHAT_COMPLETED_THIS_QUARTER: 'whatCompletedThisQuarter',
   WHAT_TRANSFORMED: 'whatTransformed',
-  SHADOW_PATTERN: 'shadowPattern',
+  RECURRING_DIFFICULTY: 'shadowPattern',
+  SHADOW_PATTERN: 'shadowPattern', // label used before v0.2 wording; still accepted
   EMERGING_STRENGTH: 'emergingStrength',
   CARRY_INTO_NEXT_QUARTER: 'carryIntoNextQuarter',
   LETTER_TO_NEXT_QUARTER: 'letterToNextQuarter',
