@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.jpg" alt="A single clay diya burning on a dark stone ledge" width="100%">
+  <img src="assets/diya.gif" alt="A diya being lit" width="400">
 </p>
 
 <h1 align="center">Kaizen</h1>
