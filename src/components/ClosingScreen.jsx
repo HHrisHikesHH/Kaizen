@@ -33,21 +33,16 @@ export function ClosingScreen({ variant = 'default' }) {
       {isSaturdayBridge ? (
         <div className="closing-screen__bridge">
           <p>Six days observed.</p>
-          <p>Tomorrow is your Sunday session —</p>
-          <p>a moment to sit with the week that was,</p>
-          <p>in conversation with a patient witness</p>
-          <p>who has been reading your days.</p>
-          <p>In the morning, return here.</p>
-          <p>Your context will be ready and waiting.</p>
-          <p>Copy it. Carry it with you.</p>
-          <p>Let the conversation find what you couldn&apos;t see alone.</p>
-          <p>Return in the evening to close the week</p>
-          <p>and let the diya rest on a full seven days.</p>
+          <p>Tomorrow, Sunday, your week is read.</p>
+          <p>A few minutes: check what you did,</p>
+          <p>hand the week to an AI once,</p>
+          <p>and see it laid out in charts.</p>
+          <p>Nothing to do tonight but rest.</p>
         </div>
       ) : isSundayClose ? (
         <div className="closing-screen__sunday">
-          <p>Seven days witnessed.</p>
-          <p>One more layer understood.</p>
+          <p>Seven days seen.</p>
+          <p>The week is closed.</p>
           <p>Rest now.</p>
           <p>The diya will light again tomorrow.</p>
         </div>

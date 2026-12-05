@@ -35,6 +35,17 @@ export const MOOD_QUESTIONS = {
   ],
 }
 
+/**
+ * Every bank question with a stable id ("heavy-0", "at-peace-2"), for the
+ * Sunday AI to pick from. Ids follow position, so add new questions at the
+ * end of a mood's list rather than inserting.
+ */
+export function questionBank() {
+  return Object.entries(MOOD_QUESTIONS).flatMap(([mood, list]) =>
+    list.map((text, i) => ({ id: `${mood.replace(/\s+/g, '-')}-${i}`, mood, text }))
+  )
+}
+
 /** Question for a mood on a given day-of-year; falls back to the daily prompt for custom or missing moods. */
 export function questionForMood(mood, dayOfYear) {
   const bank = MOOD_QUESTIONS[mood]

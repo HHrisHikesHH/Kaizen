@@ -60,6 +60,60 @@ export async function saveSessionNotes(notes, year, weekNumber, folderHandle) {
 }
 
 /**
+ * Sunday week document (structured AI reply, read by the app only):
+ * /AI_notes/week-[WW]-[YYYY]-doc.json. Kept apart from the older
+ * conversation notes (-notes.json) so their readers never see it.
+ */
+function docFileName(weekNumber, year) {
+  return `week-${weekNumber}-${year}-doc.json`
+}
+
+export async function getWeekDoc(year, weekNumber, folderHandle) {
+  if (!folderHandle?.getDirectoryHandle) return null
+  try {
+    await ensurePermission(folderHandle)
+    const aiDir = await folderHandle.getDirectoryHandle('AI_notes', { create: false })
+    const fileHandle = await aiDir.getFileHandle(docFileName(weekNumber, year), { create: false })
+    return JSON.parse(await (await fileHandle.getFile()).text())
+  } catch {
+    return null
+  }
+}
+
+/** Returns true once written. */
+export async function saveWeekDoc(doc, year, weekNumber, folderHandle) {
+  if (!folderHandle?.getDirectoryHandle) return false
+  try {
+    await ensurePermission(folderHandle)
+    const aiDir = await folderHandle.getDirectoryHandle('AI_notes', { create: true })
+    const fileHandle = await aiDir.getFileHandle(docFileName(weekNumber, year), { create: true })
+    const writable = await fileHandle.createWritable()
+    await writable.write(JSON.stringify(doc, null, 2))
+    await writable.close()
+    return true
+  } catch (err) {
+    console.error('Failed to save week document:', err)
+    return false
+  }
+}
+
+/** How many Sunday week documents exist (drives the first-three-Sundays guide). */
+export async function countWeekDocs(folderHandle) {
+  if (!folderHandle?.getDirectoryHandle) return 0
+  try {
+    await ensurePermission(folderHandle)
+    const aiDir = await folderHandle.getDirectoryHandle('AI_notes', { create: false })
+    let n = 0
+    for await (const [name, handle] of aiDir.entries()) {
+      if (handle.kind === 'file' && /^week-\d+-\d+-doc\.json$/.test(name)) n += 1
+    }
+    return n
+  } catch {
+    return 0
+  }
+}
+
+/**
  * Monthly notes: /AI_notes/monthly-[MM]-[YYYY]-notes.json
  */
 export async function getMonthlyNotes(month, year, folderHandle) {

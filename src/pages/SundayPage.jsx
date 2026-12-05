@@ -1,196 +1,180 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useMemory } from '../context/MemoryContext'
 import { useSundaySession } from '../hooks/useSundaySession'
-import { useDailyEntry } from '../hooks/useDailyEntry'
-import { getISOWeek, getTodayKey } from '../utils/dateHelpers'
-import { generateSundayPackage } from '../utils/generateSundayPackage'
-import { parseSessionNotes } from '../utils/parseSessionNotes'
-import { saveSessionNotes } from '../utils/aiNotesManager'
-import { getWeekSummary, saveWeekSummary } from '../utils/aggregateWeek'
+import { getISOWeek } from '../utils/dateHelpers'
+import { collectWeek, buildExport, buildPrompt, weekStats, weekTexts, weekId } from '../utils/sunday/weekExport'
+import { findPossibleNames, normaliseHideWords } from '../utils/sunday/redact'
+import { parseWeekDoc } from '../utils/sunday/weekDoc'
+import { getWeekDoc, saveWeekDoc, countWeekDocs } from '../utils/aiNotesManager'
 import { FlameIconOutline } from '../components/FlameIconOutline'
-import { DiyaVideo } from '../components/DiyaVideo'
-import { ReflectionCard } from '../components/ReflectionCard'
 import { ClosingScreen } from '../components/ClosingScreen'
-import { SUNDAY_PROMPTS } from '../utils/sundayPrompts'
+import { MoodChart, TendChart, OneThingChart } from '../components/WeekCharts'
 import './SundayPage.css'
 
-function countWords(text) {
-  return (text || '')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length
+const HIDE_WORDS_KEY = 'kaizen-hide-words'
+const GUIDE_SUNDAYS = 3
+
+function loadHideWords() {
+  try {
+    const v = JSON.parse(localStorage.getItem(HIDE_WORDS_KEY) || '[]')
+    return Array.isArray(v) ? normaliseHideWords(v) : []
+  } catch {
+    return []
+  }
+}
+
+function storeHideWords(words) {
+  try { localStorage.setItem(HIDE_WORDS_KEY, JSON.stringify(words)) } catch { /* private mode */ }
 }
 
 function getDaysUntilSunday() {
-  const d = new Date()
-  const day = d.getDay()
+  const day = new Date().getDay()
   return day === 0 ? 0 : 7 - day
 }
 
-const SUNDAY_CLOSING_FLOW_KEY = 'kaizen-sunday-closing-flow'
+const HIDDEN_LABELS = { name: 'names or words you chose', email: 'emails', link: 'links', handle: 'handles', number: 'long numbers' }
+
+function Guide({ open }) {
+  const steps = (
+    <ol className="sunday-guide__steps">
+      <li>Mark which of each day’s one thing you did, and hide any names.</li>
+      <li>Tap <b>Copy for your AI</b>. Open a <b>new chat</b> with Claude or another AI and paste.</li>
+      <li>The AI replies with one block of text starting with <code>{'{'}</code>. Copy all of it. Don’t chat.</li>
+      <li>Come back here, paste it, and see your week.</li>
+    </ol>
+  )
+  if (open) {
+    return (
+      <section className="sunday-guide" aria-label="How Sunday works">
+        <h2 className="sunday-guide__title">How Sunday works</h2>
+        {steps}
+      </section>
+    )
+  }
+  return (
+    <details className="sunday-guide">
+      <summary className="sunday-guide__title">How Sunday works</summary>
+      {steps}
+    </details>
+  )
+}
 
 export function SundayPage() {
   const today = new Date()
   const isSunday = today.getDay() === 0
-  // A Sunday is the last day of its ISO week; use the ISO year (Sunday Jan 3 2027 is 2026-W53).
   const { isoYear: year, isoWeek: weekNumber } = getISOWeek(today)
-  const daysUntil = getDaysUntilSunday()
+  const id = weekId(year, weekNumber)
 
   const { folderHandle } = useMemory()
   const { state, loading, updateState } = useSundaySession(year, weekNumber)
-  const { entry, updateEntry } = useDailyEntry()
 
-  const [packageText, setPackageText] = useState('')
-  const [packageError, setPackageError] = useState(null)
-  const [copyConfirm, setCopyConfirm] = useState(false)
+  const [week, setWeek] = useState(null)
+  const [weekError, setWeekError] = useState(null)
+  const [doc, setDoc] = useState(null)
+  const [docsBefore, setDocsBefore] = useState(null)
+  const [hideWords, setHideWords] = useState(loadHideWords)
+  const [newWord, setNewWord] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [copyFailed, setCopyFailed] = useState(false)
   const [pasteText, setPasteText] = useState('')
-  const [receiveError, setReceiveError] = useState(null)
-  const [receiveWarning, setReceiveWarning] = useState(null)
-  const [showReflection, setShowReflection] = useState(false)
-  const [showSundayClose, setShowSundayClose] = useState(false)
+  const [pasteError, setPasteError] = useState(null)
+  const [warnings, setWarnings] = useState([])
+  const [closing, setClosing] = useState(false)
+  const closeTimer = useRef(null)
+  const promptRef = useRef(null)
 
   useEffect(() => {
-    if (state?.eveningComplete) setShowReflection(true)
-  }, [state?.eveningComplete])
-  const [phase, setPhase] = useState('idle')
-  const sundayClosingTimeoutRef = useRef([])
-  const [sundayJournalEntry, setSundayJournalEntry] = useState('')
-  const [sundayPrompt] = useState(
-    () => SUNDAY_PROMPTS[weekNumber % SUNDAY_PROMPTS.length]
-  )
-
-  const sundayJournalWordCount = countWords(
-    state?.eveningComplete ? entry?.journal?.entry ?? '' : sundayJournalEntry
-  )
-  const hasSundayJournal = (entry?.journal?.wordCount ?? 0) > 0 || sundayJournalWordCount > 0
-
-  useEffect(() => {
-    if (!isSunday || !folderHandle || !state) return
-    if (state.morningComplete) return
-    generateSundayPackage(year, weekNumber, folderHandle)
-      .then((text) => {
-        if (text) setPackageText(text)
-        else setPackageError('Your week\'s data could not be gathered. Make sure your memory folder is connected and that you have completed at least one session this week.')
+    if (!isSunday || !folderHandle) return
+    let cancelled = false
+    Promise.all([collectWeek(year, weekNumber, folderHandle), getWeekDoc(year, weekNumber, folderHandle), countWeekDocs(folderHandle)])
+      .then(([w, d, n]) => {
+        if (cancelled) return
+        setWeek(w)
+        setDoc(d)
+        setDocsBefore(d ? n - 1 : n)
       })
-      .catch(() => setPackageError('Your week\'s data could not be gathered. Make sure your memory folder is connected and that you have completed at least one session this week.'))
-  }, [isSunday, folderHandle, year, weekNumber, state?.morningComplete])
+      .catch(() => { if (!cancelled) setWeekError('Your week couldn’t be read from storage.') })
+    return () => { cancelled = true }
+  }, [isSunday, folderHandle, year, weekNumber])
 
-  const handleCopy = useCallback(() => {
-    if (!packageText) return
-    navigator.clipboard.writeText(packageText).then(() => {
-      updateState({
-        packageCopiedAt: new Date().toISOString(),
-        morningComplete: true,
-      })
-      setCopyConfirm(true)
-      setTimeout(() => setCopyConfirm(false), 400)
-    })
-  }, [packageText, updateState])
+  useEffect(() => () => clearTimeout(closeTimer.current), [])
 
-  const handleReceive = useCallback(() => {
-    const parsed = parseSessionNotes(pasteText)
-    if (parsed.error) {
-      setReceiveError(parsed.error)
-      return
-    }
-    setReceiveError(null)
-    setReceiveWarning(parsed.warning || null)
+  const oneThingDone = useMemo(() => state?.oneThingDone || {}, [state?.oneThingDone])
+  const stats = useMemo(() => (week ? weekStats(week, oneThingDone) : null), [week, oneThingDone])
+  const exported = useMemo(() => (week ? buildExport(week, { hideWords, oneThingDone }) : null), [week, hideWords, oneThingDone])
+  const promptText = useMemo(() => (exported ? buildPrompt(exported.payload) : ''), [exported])
+  const possibleNames = useMemo(() => (week ? findPossibleNames(weekTexts(week), hideWords) : []), [week, hideWords])
 
-    const notesPayload = {
-      ...parsed,
-      weekNumber: parsed.weekNumber || weekNumber,
-      sessionDate: parsed.sessionDate || getTodayKey(),
-    }
-
-    saveSessionNotes(notesPayload, year, weekNumber, folderHandle).then(() => {
-      getWeekSummary(year, weekNumber, folderHandle).then((summary) => {
-        if (summary) {
-          summary.userFacingReflection = parsed.userFacingReflection || ''
-          saveWeekSummary(summary, folderHandle)
-        }
-      })
-      updateState({
-        eveningComplete: true,
-        pasteReceivedAt: new Date().toISOString(),
-        sessionNotes: notesPayload,
-        userFacingReflection: parsed.userFacingReflection || '',
-      })
-      setShowReflection(true)
-    })
-  }, [pasteText, year, weekNumber, folderHandle, updateState, today])
-
-  const handleSundayJournalSave = useCallback(() => {
-    const text = sundayJournalEntry.trim()
-    const wc = countWords(text)
-    updateEntry({
-      journal: {
-        ...entry?.journal,
-        prompt: sundayPrompt,
-        entry: text,
-        wordCount: wc,
-      },
-    })
-  }, [sundayJournalEntry, sundayPrompt, updateEntry, entry?.journal])
-
-  const handleSundayFinalClose = useCallback(() => {
-    if (sundayJournalEntry.trim()) handleSundayJournalSave()
-    try {
-      sessionStorage.setItem(SUNDAY_CLOSING_FLOW_KEY, '1')
-    } catch (_) {}
-    sundayClosingTimeoutRef.current.forEach(clearTimeout)
-    sundayClosingTimeoutRef.current = []
-    setPhase('closing')
-    const t = setTimeout(() => {
-      setPhase('done')
-      try {
-        sessionStorage.removeItem(SUNDAY_CLOSING_FLOW_KEY)
-      } catch (_) {}
-    }, 3000)
-    sundayClosingTimeoutRef.current = [t]
-  }, [sundayJournalEntry, handleSundayJournalSave])
-
-  useEffect(() => {
-    if (!isSunday || phase !== 'idle') return
-    try {
-      if (sessionStorage.getItem(SUNDAY_CLOSING_FLOW_KEY)) {
-        setPhase('closing')
-        const t = setTimeout(() => {
-          setPhase('done')
-          try {
-            sessionStorage.removeItem(SUNDAY_CLOSING_FLOW_KEY)
-          } catch (_) {}
-        }, 3000)
-        sundayClosingTimeoutRef.current = [t]
-      }
-    } catch (_) {}
-  }, [isSunday, phase])
-
-  useEffect(() => {
-    return () => {
-      sundayClosingTimeoutRef.current.forEach(clearTimeout)
-      sundayClosingTimeoutRef.current = []
-    }
+  const setWords = useCallback((next) => {
+    const clean = normaliseHideWords(next)
+    setHideWords(clean)
+    storeHideWords(clean)
+    setCopied(false)
   }, [])
 
+  const markOneThing = (day, value) => {
+    const next = { ...oneThingDone }
+    if (next[day] === value) delete next[day]
+    else next[day] = value
+    updateState({ oneThingDone: next })
+    setCopied(false)
+  }
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(promptText)
+      setCopied(true)
+      setCopyFailed(false)
+      updateState({ packageCopiedAt: new Date().toISOString(), step: 'paste' })
+    } catch {
+      setCopyFailed(true)
+      promptRef.current?.closest('details')?.setAttribute('open', '')
+      promptRef.current?.select()
+    }
+  }
+
+  const handleRead = async () => {
+    const r = parseWeekDoc(pasteText, id)
+    if (r.error) {
+      setPasteError(r.error)
+      return
+    }
+    const saved = { ...r.doc, importedAt: new Date().toISOString() }
+    const ok = await saveWeekDoc(saved, year, weekNumber, folderHandle)
+    if (!ok) {
+      setPasteError('The document couldn’t be saved. Check storage in Settings and try again.')
+      return
+    }
+    setPasteError(null)
+    setWarnings(r.warnings)
+    setDoc(saved)
+    setPasteText('')
+    updateState({ pasteReceivedAt: saved.importedAt, step: 'findings' })
+  }
+
+  const handleClose = () => {
+    updateState({ eveningComplete: true })
+    setClosing(true)
+    closeTimer.current = setTimeout(() => setClosing(false), 3000)
+  }
+
   if (!isSunday) {
+    const daysUntil = getDaysUntilSunday()
     return (
       <div className="sunday-page sunday-page--closed">
         <FlameIconOutline size={48} className="sunday-page__closed-icon" />
-        <h1 className="sunday-page__closed-title">The Sunday session is not yet open.</h1>
+        <h1 className="sunday-page__closed-title">Sunday is when the week gets read.</h1>
         <p className="sunday-page__closed-body">
-          This practice asks for one deep conversation per week —
-          not more, not less.
-          <br /><br />
-          Return on Sunday morning with an open mind.
-          Your week will be waiting for you.
+          Keep the nights simple. On Sunday your week turns into a few charts
+          and plain findings, and then you rest.
         </p>
         <p className="sunday-page__closed-days">{daysUntil} {daysUntil === 1 ? 'day' : 'days'} until Sunday</p>
       </div>
     )
   }
 
-  if (loading && !state) {
+  if ((loading && !state) || (!week && !weekError)) {
     return (
       <div className="sunday-page sunday-page--loading">
         <span className="sunday-page__loader">…</span>
@@ -198,144 +182,186 @@ export function SundayPage() {
     )
   }
 
-  const morningComplete = state?.morningComplete ?? false
-  const eveningComplete = state?.eveningComplete ?? false
-  const showMorning = !eveningComplete
-  const showEvening = morningComplete && !eveningComplete
-  const showPasteSection = showEvening && !showReflection
+  if (weekError) {
+    return (
+      <div className="sunday-page"><div className="sunday-page__content">
+        <p className="sunday-page__error" role="alert">{weekError}</p>
+      </div></div>
+    )
+  }
+
+  const step = doc ? 'findings' : state?.step === 'paste' ? 'paste' : 'review'
+  const hiddenTotal = Object.values(exported.hidden).reduce((a, b) => a + b, 0)
+  const guideOpen = docsBefore != null && docsBefore < GUIDE_SUNDAYS && step !== 'findings'
 
   return (
     <div className="sunday-page">
-      {phase === 'closing' &&
-        createPortal(<ClosingScreen variant="sunday" />, document.body)}
-
+      {closing && createPortal(<ClosingScreen variant="sunday" />, document.body)}
       <div className="sunday-page__glow" aria-hidden />
       <div className="sunday-page__content">
-        {showMorning && (
-          <section className="sunday-page__morning">
-            <div className="sunday-page__diya-wrap">
-              <DiyaVideo width={140} height={140} showGlow />
-            </div>
-            <h1 className="sunday-page__title">Your week is ready.</h1>
-            <p className="sunday-page__intro">
-              What follows is a carefully prepared context —
-              your week distilled into something a patient witness can hold.
-              <br /><br />
-              Copy it. Open Claude.ai or your preferred AI.
-              Begin by telling it how the week felt from the inside.
-              Let the conversation find what you couldn&apos;t see alone.
-              <br /><br />
-              Return this evening.
-            </p>
+        <p className="sunday-page__kicker">Week {weekNumber} · Sunday</p>
 
-            {packageError ? (
-              <p className="sunday-page__error">{packageError}</p>
-            ) : (
-              <>
-                <textarea
-                  className="sunday-page__package"
-                  readOnly
-                  value={packageText}
-                  spellCheck={false}
-                />
-                <button
-                  type="button"
-                  className="sunday-page__copy-btn"
-                  onClick={handleCopy}
-                  style={{ color: copyConfirm ? 'var(--color-gold)' : undefined }}
-                >
-                  {copyConfirm
-                    ? 'Copied. Go now. Come back this evening. →'
-                    : 'Copy this context →'}
-                </button>
-                {morningComplete && (
-                  <div className="sunday-page__return-hint">
-                    <p>When you return this evening, scroll down to receive your reflections.</p>
-                    <span className="sunday-page__arrow" aria-hidden>↓</span>
-                  </div>
-                )}
-              </>
-            )}
+        {step !== 'findings' && <Guide open={guideOpen} />}
+
+        {stats.nightsLogged === 0 && step !== 'findings' ? (
+          <section>
+            <h1 className="sunday-page__title">No nights logged this week.</h1>
+            <p className="sunday-page__intro">There is nothing to send. One missed week barely matters. Start again tonight.</p>
           </section>
-        )}
+        ) : step === 'review' ? (
+          <section aria-labelledby="sunday-review">
+            <h1 id="sunday-review" className="sunday-page__title">Your week, before it leaves</h1>
+            <p className="sunday-page__intro">{stats.nightsLogged} of 6 nights logged. Nothing is sent anywhere until you copy it.</p>
 
-        {showPasteSection && (
-          <section className="sunday-page__evening">
-            <h2 className="sunday-page__evening-title">Welcome back.</h2>
-            <p className="sunday-page__evening-intro">
-              Paste what your companion returned below.
-              <br /><br />
-              Ask Claude to end your conversation with the closing format —
-              the block that begins [KAIZEN SESSION NOTES].
-              That is what belongs here.
+            {stats.oneThings.length > 0 && (
+              <div className="sunday-block">
+                <h2 className="sunday-block__title">Did you do each day’s one thing?</h2>
+                <ul className="sunday-things">
+                  {stats.oneThings.map((t) => (
+                    <li key={t.setOn} className="sunday-things__row">
+                      <div className="sunday-things__text">
+                        <span className="sunday-things__day">{t.forDay}</span> {t.thing}
+                      </div>
+                      <div className="sunday-chips" role="group" aria-label={`${t.forDay}: ${t.thing}`}>
+                        {[['Done', true], ['Not done', false]].map(([label, val]) => (
+                          <button
+                            key={label}
+                            type="button"
+                            className={`sunday-chip ${t.done === val ? 'sunday-chip--on' : ''}`}
+                            aria-pressed={t.done === val}
+                            onClick={() => markOneThing(t.setOn, val)}
+                          >{label}</button>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="sunday-block">
+              <h2 className="sunday-block__title">Hide personal details</h2>
+              <p className="sunday-block__body">
+                {hiddenTotal > 0
+                  ? `Hidden now: ${Object.entries(exported.hidden).filter(([, n]) => n).map(([k, n]) => `${n} ${HIDDEN_LABELS[k]}`).join(', ')}.`
+                  : 'Emails, links, handles and long numbers are hidden automatically. None found yet.'}
+                {' '}Names can’t be caught automatically; tap any below to hide them.
+              </p>
+              {possibleNames.length > 0 && (
+                <div className="sunday-chips" role="group" aria-label="Possible names">
+                  {possibleNames.slice(0, 20).map(({ word }) => (
+                    <button key={word} type="button" className="sunday-chip" onClick={() => setWords([...hideWords, word])}>
+                      Hide “{word}”
+                    </button>
+                  ))}
+                </div>
+              )}
+              <form
+                className="sunday-hide-form"
+                onSubmit={(e) => { e.preventDefault(); if (newWord.trim()) { setWords([...hideWords, newWord]); setNewWord('') } }}
+              >
+                <input
+                  className="sunday-input"
+                  value={newWord}
+                  onChange={(e) => setNewWord(e.target.value)}
+                  placeholder="Another word to hide"
+                  aria-label="Another word to hide"
+                />
+                <button type="submit" className="sunday-chip">Hide</button>
+              </form>
+              {hideWords.length > 0 && (
+                <div className="sunday-chips" role="group" aria-label="Words being hidden">
+                  {hideWords.map((w) => (
+                    <button key={w} type="button" className="sunday-chip sunday-chip--on" aria-label={`Stop hiding ${w}`}
+                      onClick={() => setWords(hideWords.filter((x) => x !== w))}>
+                      {w} ×
+                    </button>
+                  ))}
+                </div>
+              )}
+              <details className="sunday-preview">
+                <summary>See exactly what will be copied</summary>
+                <textarea ref={promptRef} className="sunday-preview__text" readOnly value={promptText} spellCheck={false} />
+              </details>
+            </div>
+
+            <button type="button" className="sunday-page__primary" onClick={handleCopy}>Copy for your AI →</button>
+            {copyFailed && <p className="sunday-page__warning" role="alert">Copy didn’t work here. The text is selected below; copy it by hand.</p>}
+          </section>
+        ) : step === 'paste' ? (
+          <section aria-labelledby="sunday-paste">
+            <h1 id="sunday-paste" className="sunday-page__title">Paste the reply</h1>
+            <p className="sunday-page__intro">
+              {copied ? 'Copied. ' : ''}Paste it into a new chat with your AI. Copy its whole reply and paste it here. No need to talk with it.
             </p>
             <textarea
               className="sunday-page__paste"
-              placeholder="Paste the [KAIZEN SESSION NOTES] block here..."
+              placeholder='{ "kaizen": "week-doc", … }'
               value={pasteText}
-              onChange={(e) => setPasteText(e.target.value)}
+              onChange={(e) => { setPasteText(e.target.value); setPasteError(null) }}
+              aria-label="The AI’s reply"
             />
-            {receiveError && <p className="sunday-page__error">{receiveError}</p>}
-            {receiveWarning && <p className="sunday-page__warning">{receiveWarning}</p>}
-            <button
-              type="button"
-              className="sunday-page__receive-btn"
-              onClick={handleReceive}
-            >
-              Receive these reflections →
+            {pasteError && <p className="sunday-page__error" role="alert">{pasteError}</p>}
+            <button type="button" className="sunday-page__primary" onClick={handleRead}>Read the reply →</button>
+            <button type="button" className="sunday-page__secondary" onClick={() => updateState({ step: 'review' })}>
+              ← Back to review and copy again
             </button>
           </section>
-        )}
+        ) : (
+          <section aria-labelledby="sunday-findings">
+            <h1 id="sunday-findings" className="sunday-page__title">Your week</h1>
+            <p className="sunday-page__intro">{stats.nightsLogged} of 6 nights logged.</p>
+            {warnings.length > 0 && <p className="sunday-page__warning">{warnings.join(' ')}</p>}
 
-        {showReflection && state?.userFacingReflection && (
-          <section className="sunday-page__reflection">
-            <ReflectionCard
-              userFacingReflection={state.userFacingReflection}
-              weekNumber={state.weekNumber}
-              year={state.year}
-              dateRange={state.dateRange}
-            />
-            <p className="sunday-page__week-whole">
-              Seven days. One conversation.
-              <br />
-              The week is whole.
-            </p>
+            <MoodChart moods={stats.moods} />
+            <TendChart tend={stats.tend} moods={stats.moods} />
+            <OneThingChart oneThings={stats.oneThings} done={stats.oneThingsDone} answered={stats.oneThingsAnswered} />
 
-            {(showSundayClose || hasSundayJournal) ? (
-              <button
-                type="button"
-                className="sunday-page__close-btn"
-                onClick={handleSundayFinalClose}
-              >
-                Close the week →
-              </button>
-            ) : (
-              <div className="sunday-page__sunday-journal">
-                <p className="sunday-page__sunday-prompt">{sundayPrompt}</p>
-                <textarea
-                  className="sunday-page__sunday-textarea"
-                  placeholder="Begin when you are ready..."
-                  value={sundayJournalEntry}
-                  onChange={(e) => setSundayJournalEntry(e.target.value)}
-                />
-                <div className="sunday-page__sunday-actions">
-                  <button
-                    type="button"
-                    className="sunday-page__close-btn"
-                    onClick={handleSundayFinalClose}
-                  >
-                    Close the week →
-                  </button>
-                  <button
-                    type="button"
-                    className="sunday-page__skip-btn"
-                    onClick={() => setShowSundayClose(true)}
-                  >
-                    close without writing →
-                  </button>
+            <div className="sunday-ai">
+              <p className="sunday-ai__source">From your AI’s document</p>
+              {doc.themes.length > 0 && (
+                <div className="sunday-block">
+                  <h2 className="sunday-block__title">What kept coming up</h2>
+                  <ul className="sunday-list">
+                    {doc.themes.map((t, i) => (
+                      <li key={i}>{t.label}{t.days.length ? <span className="sunday-list__meta"> · {t.days.join(', ')}</span> : null}</li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            )}
+              )}
+              {doc.patterns.length > 0 && (
+                <div className="sunday-block">
+                  <h2 className="sunday-block__title">Patterns</h2>
+                  <ul className="sunday-list">{doc.patterns.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                </div>
+              )}
+              {doc.gaps.length > 0 && (
+                <div className="sunday-block">
+                  <h2 className="sunday-block__title">What was missed</h2>
+                  <ul className="sunday-list">{doc.gaps.map((g, i) => <li key={i}>{g}</li>)}</ul>
+                </div>
+              )}
+              {doc.questions.length > 0 && (
+                <div className="sunday-block">
+                  <h2 className="sunday-block__title">Questions for next week</h2>
+                  <ul className="sunday-list">
+                    {doc.questions.map((q) => <li key={q.id}>{q.text}<span className="sunday-list__meta"> · for {q.mood} nights</span></li>)}
+                  </ul>
+                </div>
+              )}
+              {!doc.themes.length && !doc.patterns.length && !doc.gaps.length && !doc.questions.length && (
+                <p className="sunday-block__body">The AI found too little to say this week. The charts above are the whole picture.</p>
+              )}
+            </div>
+
+            <button type="button" className="sunday-page__primary" onClick={handleClose}>Close the week →</button>
+            <button
+              type="button"
+              className="sunday-page__secondary"
+              onClick={() => { setDoc(null); updateState({ step: 'paste' }) }}
+            >
+              Paste a different reply
+            </button>
           </section>
         )}
       </div>

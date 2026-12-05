@@ -1,0 +1,116 @@
+.week-chart {
+  margin: 0 0 2rem;
+}
+
+.week-chart__title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-light);
+  margin-bottom: 0.75rem;
+}
+
+.week-chart__grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+}
+
+.week-chart__grid th {
+  font-weight: 400;
+  color: var(--color-muted);
+  text-align: center;
+  padding: 0.25rem 0;
+}
+
+.week-chart__grid th:first-child {
+  width: 34%;
+}
+
+.week-chart__grid th[scope='row'] {
+  text-align: left;
+  color: var(--color-parchment);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.week-chart__grid td {
+  text-align: center;
+  height: 30px;
+  border-top: 1px solid rgba(107, 93, 79, 0.18);
+}
+
+.week-chart__day--off {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.week-chart__count {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  margin-left: 0.25rem;
+}
+
+.week-chart__dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--color-ash);
+  vertical-align: middle;
+}
+
+.week-chart__dot--on {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.week-chart__empty {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(107, 93, 79, 0.35);
+  vertical-align: middle;
+}
+
+.week-chart__note {
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+.week-chart__things {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.week-chart__things li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(107, 93, 79, 0.18);
+  color: var(--color-parchment);
+}
+
+.week-chart__thing-day {
+  color: var(--color-muted);
+  width: 2.25rem;
+  flex: 0 0 auto;
+}
+
+.week-chart__thing-text {
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
