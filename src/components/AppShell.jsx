@@ -16,8 +16,8 @@ const ROUTE_GLOW = {
 
 const navItems = [
   { path: '/', label: 'Home', icon: 'home' },
-  { path: '/habits', label: 'Habits', icon: 'habits' },
-  { path: '/plan', label: 'Plan', icon: 'plan', showDot: true },
+  { path: '/habits', label: 'Habits', icon: 'plan' },
+  { path: '/plan', label: 'Plan', icon: 'habits', showDot: true },
   { path: '/sunday', label: 'Sunday', icon: 'sunday' },
   { path: '/growth', label: 'Growth', icon: 'growth' },
 ]
@@ -114,6 +114,7 @@ export function AppShell() {
                 `app-shell__nav-link ${isActive ? 'app-shell__nav-link--active' : ''}`
               }
               title={label}
+              aria-label={label}
             >
               <NavIcon icon={icon} />
               {showDot && hasIncompleteTodayIntentions && (
@@ -128,6 +129,7 @@ export function AppShell() {
             `app-shell__nav-link app-shell__nav-link--settings ${isActive ? 'app-shell__nav-link--active' : ''}`
           }
           title="Memory & Practice"
+          aria-label="Memory & Practice"
         >
           <NavIcon icon="settings" />
         </NavLink>
