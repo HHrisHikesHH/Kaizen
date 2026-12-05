@@ -24,7 +24,7 @@
   font-family: var(--font-body);
   font-size: 1rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .closing-screen__bridge {

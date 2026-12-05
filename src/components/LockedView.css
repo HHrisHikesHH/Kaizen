@@ -8,7 +8,7 @@
 .locked-view__date {
   font-family: var(--font-heading);
   font-size: 1rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-bottom: 1rem;
 }
 
@@ -31,5 +31,5 @@
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }

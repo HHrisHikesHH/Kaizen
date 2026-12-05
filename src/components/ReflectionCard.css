@@ -29,7 +29,7 @@
 .reflection-card__label {
   font-family: var(--font-body);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   margin: 0 0 0.5rem 0;
@@ -57,7 +57,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 0;
   text-align: right;
 }

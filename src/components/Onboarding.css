@@ -24,7 +24,7 @@
 .onboarding__subtext {
   font-family: var(--font-body);
   font-size: 1.125rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.7;
   margin-bottom: 2.5rem;
 }
@@ -76,6 +76,6 @@
 .onboarding__hint {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-top: 1rem;
 }

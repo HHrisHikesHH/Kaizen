@@ -48,7 +48,7 @@
   font-family: var(--font-body);
   font-size: 18px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.8;
   margin: 0;
 }
@@ -56,7 +56,7 @@
 .growth__early-message {
   font-family: var(--font-heading);
   font-size: 24px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-align: center;
   padding: 80px 24px 0;
   max-width: 480px;
@@ -72,7 +72,7 @@
 .presence-map__heading {
   font-family: var(--font-heading);
   font-size: 22px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 0.5rem 0;
 }
 
@@ -113,7 +113,7 @@
 .presence-map__month-label {
   font-family: var(--font-body);
   font-size: 11px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   min-width: 36px;
   flex-shrink: 0;
 }
@@ -159,7 +159,7 @@
 .presence-map__summary {
   font-family: var(--font-body);
   font-size: 14px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-top: 12px;
 }
 
@@ -187,7 +187,7 @@
 .awareness-arc__heading {
   font-family: var(--font-heading);
   font-size: 22px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 0.25rem 0;
 }
 
@@ -195,7 +195,7 @@
   font-family: var(--font-body);
   font-size: 15px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 0 0 16px 0;
 }
 
@@ -209,7 +209,7 @@
   font-family: var(--font-body);
   font-size: 15px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   text-align: center;
   padding: 32px 24px;
 }
@@ -255,7 +255,7 @@
 .closing-words__heading {
   font-family: var(--font-heading);
   font-size: 22px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 24px 0;
 }
 
@@ -292,14 +292,14 @@
 }
 
 .closing-words__sep {
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 0 0.15em;
 }
 
 .closing-words__placeholder {
   font-family: var(--font-body);
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   text-align: center;
   font-size: 17px;
   line-height: 1.8;
@@ -313,7 +313,7 @@
 .reflections-archive__heading {
   font-family: var(--font-heading);
   font-size: 22px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 20px 0;
 }
 
@@ -329,7 +329,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .reflection-card--archive .reflection-card__text {
@@ -342,7 +342,7 @@
   font-family: var(--font-heading);
   font-size: 20px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   text-align: center;
   padding: 32px 24px;
 }
@@ -351,7 +351,7 @@
 .growth__section-heading {
   font-family: var(--font-heading);
   font-size: 22px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 20px 0;
 }
 
@@ -384,7 +384,7 @@
 .yearly-section__label {
   font-family: var(--font-heading);
   font-size: 16px;
-  color: var(--color-stone);
+  color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   text-align: center;
@@ -435,7 +435,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 14px 0;
   line-height: 1.5;
 }
@@ -477,7 +477,7 @@
   font-family: var(--font-body);
   font-size: 17px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.8;
   margin: 0 0 24px 0;
 }
@@ -530,7 +530,7 @@
 }
 
 .paste-modal__textarea::placeholder {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .paste-modal__actions {
@@ -561,7 +561,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   padding: 0 24px 12px;
 }
 
@@ -575,14 +575,14 @@
 .quiet-stats__intro {
   font-family: var(--font-body);
   font-size: 14px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-bottom: 12px;
 }
 
 .quiet-stats__list {
   font-family: var(--font-body);
   font-size: 14px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 2;
   list-style: none;
   margin: 0;

@@ -38,13 +38,13 @@
 }
 
 .nightly-journal__textarea::placeholder {
-  color: var(--color-stone);
+  color: var(--color-muted);
   font-style: italic;
 }
 
 .nightly-journal__wordcount {
   font-family: var(--font-body);
   font-size: 0.8rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-top: 0.5rem;
 }

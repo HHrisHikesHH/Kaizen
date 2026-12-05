@@ -13,7 +13,7 @@
 
 .home-page__loader {
   font-family: var(--font-body);
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 /* Ambient diya glow — top-center, flame at 3% */

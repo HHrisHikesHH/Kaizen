@@ -66,7 +66,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   border-left: 3px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -108,7 +108,7 @@
 }
 
 .app-shell__nav-link--settings {
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin-top: auto;
 }
 
@@ -118,11 +118,11 @@
 }
 
 .app-shell__nav-link--settings:hover {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .app-shell__nav-link--settings.app-shell__nav-link--active {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .app-shell__main {

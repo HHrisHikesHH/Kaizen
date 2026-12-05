@@ -24,7 +24,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.8;
   margin: 0;
 }
@@ -44,13 +44,13 @@
 
 .settings-page__section-head--small {
   font-size: 18px;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .settings-page__folder {
   font-family: var(--font-body);
   font-size: 15px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 8px 0;
 }
 
@@ -58,7 +58,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 0 0 20px 0;
 }
 
@@ -96,13 +96,13 @@
 }
 
 .settings-page__link--flame:disabled {
-  color: var(--color-ash);
+  color: var(--color-muted);
   cursor: default;
 }
 
 .settings-page__link--ash {
   font-size: 16px;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .settings-page__link--ash:hover {
@@ -112,7 +112,7 @@
 .settings-page__prose {
   font-family: var(--font-body);
   font-size: 16px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.9;
   margin: 0;
 }
@@ -134,7 +134,7 @@
 .settings-page__version {
   font-family: var(--font-body);
   font-size: 13px;
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 24px 0 0 0;
 }
 
@@ -142,7 +142,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 0 0 12px 0;
 }
 
@@ -161,7 +161,7 @@
 }
 
 .settings-page__input::placeholder {
-  color: var(--color-stone);
+  color: var(--color-muted);
   font-style: italic;
 }
 

@@ -15,14 +15,14 @@
 }
 
 .sunday-page__closed-icon {
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin-bottom: 48px;
 }
 
 .sunday-page__closed-title {
   font-family: var(--font-heading);
   font-size: 28px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 1.5rem 0;
 }
 
@@ -30,7 +30,7 @@
   font-family: var(--font-body);
   font-size: 18px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   line-height: 2;
   max-width: 420px;
   margin: 0 0 2rem 0;
@@ -39,7 +39,7 @@
 .sunday-page__closed-days {
   font-family: var(--font-body);
   font-size: 14px;
-  color: var(--color-stone);
+  color: var(--color-muted);
   margin: 0;
 }
 
@@ -52,7 +52,7 @@
 
 .sunday-page__loader {
   font-family: var(--font-body);
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .sunday-page__glow {
@@ -95,7 +95,7 @@
   font-family: var(--font-body);
   font-size: 18px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.8;
   margin: 0 0 1.5rem 0;
 }
@@ -156,7 +156,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-align: center;
   margin-bottom: 2rem;
   animation: sunday-fade-in 300ms ease;
@@ -168,7 +168,7 @@
 
 .sunday-page__arrow {
   display: block;
-  color: var(--color-stone);
+  color: var(--color-ash);
   font-size: 20px;
 }
 
@@ -198,7 +198,7 @@
   font-family: var(--font-body);
   font-size: 18px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.8;
   margin: 0 0 1.25rem 0;
 }
@@ -219,7 +219,7 @@
 }
 
 .sunday-page__paste::placeholder {
-  color: var(--color-stone);
+  color: var(--color-muted);
   font-style: italic;
 }
 
@@ -246,7 +246,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-align: center;
   margin: 0 0 1rem 0;
 }
@@ -262,7 +262,7 @@
 .sunday-page__week-whole {
   font-family: var(--font-heading);
   font-size: 22px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-align: center;
   margin: 2rem 0;
 }
@@ -295,7 +295,7 @@
 }
 
 .sunday-page__sunday-textarea::placeholder {
-  color: var(--color-stone);
+  color: var(--color-muted);
   font-style: italic;
 }
 
@@ -326,7 +326,7 @@
   font-family: var(--font-body);
   font-size: 15px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   background: none;
   border: none;
   cursor: pointer;
@@ -334,5 +334,5 @@
 }
 
 .sunday-page__skip-btn:hover {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }

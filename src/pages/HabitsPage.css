@@ -13,7 +13,7 @@
 
 .habits-page__loader {
   font-family: var(--font-body);
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .habits-page__glow {
@@ -55,12 +55,12 @@
 .habits-page__subtitle {
   font-family: var(--font-body);
   font-size: 0.95rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .habits-page__empty {
   font-family: var(--font-body);
-  color: var(--color-ash);
+  color: var(--color-muted);
   font-size: 0.95rem;
 }
 
@@ -94,7 +94,7 @@
   margin-left: auto;
   font-family: var(--font-body);
   font-size: 0.85rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .habit-retro__dots {
@@ -189,14 +189,14 @@
 .journal-retro-item__words {
   font-family: var(--font-body);
   font-size: 0.8rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .journal-retro-item__prompt {
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-bottom: 0.5rem;
 }
 

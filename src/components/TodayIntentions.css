@@ -5,7 +5,7 @@
 .today-intentions__label {
   font-family: var(--font-body);
   font-size: 12px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.5rem;
@@ -37,7 +37,7 @@
 }
 
 .today-intentions__line--done {
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-decoration: line-through;
   text-decoration-color: var(--color-stone);
 }

@@ -37,7 +37,7 @@
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   background: none;
   border: none;
   cursor: pointer;

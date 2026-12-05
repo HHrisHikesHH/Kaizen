@@ -12,7 +12,7 @@
 
 .plan-page__loader {
   font-family: var(--font-body);
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__glow {
@@ -63,7 +63,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__nav-btn {
@@ -83,14 +83,14 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 0.5rem 0;
 }
 
 .plan-page__week-label {
   font-family: var(--font-heading);
   font-size: 13px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   letter-spacing: 0.05em;
   margin: 0;
 }
@@ -99,7 +99,7 @@
   font-family: var(--font-body);
   font-size: 13px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0.5rem 0 0 0;
 }
 
@@ -123,7 +123,7 @@
   display: block;
   font-family: var(--font-heading);
   font-size: 14px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   letter-spacing: 0.12em;
   margin-bottom: 0.25rem;
 }
@@ -132,7 +132,7 @@
   display: block;
   font-family: var(--font-heading);
   font-size: 28px;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__day-num--today {
@@ -140,11 +140,11 @@
 }
 
 .plan-page__day-num--past {
-  color: var(--color-stone);
+  color: var(--color-muted);
 }
 
 .plan-page__day-num--future {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__day-dot {
@@ -190,7 +190,7 @@
 }
 
 .plan-page__intention--done .plan-page__intention-text {
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-decoration: line-through;
   text-decoration-color: var(--color-stone);
 }
@@ -198,7 +198,7 @@
 .plan-page__intention-delete {
   flex-shrink: 0;
   font-size: 16px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   background: none;
   border: none;
   cursor: pointer;
@@ -223,7 +223,7 @@
 .plan-page__add-btn {
   font-family: var(--font-body);
   font-size: 18px;
-  color: var(--color-stone);
+  color: var(--color-muted);
   background: none;
   border: none;
   cursor: pointer;
@@ -233,7 +233,7 @@
 }
 
 .plan-page__add-btn:hover {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__add-inline {
@@ -254,7 +254,7 @@
 }
 
 .plan-page__add-input::placeholder {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 /* Records saved by an earlier version under another year's folder (read-only) */
@@ -268,7 +268,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 0.75rem 0;
 }
 
@@ -280,7 +280,7 @@
   font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 0.05em;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 0.5rem 0;
   overflow-wrap: anywhere;
 }
@@ -294,7 +294,7 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__legacy-list {
@@ -312,7 +312,7 @@
 }
 
 .plan-page__legacy-item--done {
-  color: var(--color-ash);
+  color: var(--color-muted);
   text-decoration: line-through;
   text-decoration-color: var(--color-stone);
 }
@@ -326,7 +326,7 @@
   font-family: var(--font-body);
   font-size: 14px;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-bottom: 1rem;
 }
 
@@ -334,7 +334,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
-  color: var(--color-stone);
+  color: var(--color-muted);
   line-height: 2;
   max-width: 640px;
   margin: 0 auto;
@@ -350,7 +350,7 @@
 }
 
 .plan-page__suggestion-phrase:hover {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .plan-page__suggestion-sep {
@@ -383,7 +383,7 @@
 .plan-page__picker-label {
   font-family: var(--font-body);
   font-size: 13px;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin: 0 0 0.25rem 0;
 }
 
