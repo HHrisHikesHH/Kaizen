@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { createEntrySaver } from '../utils/entrySaver'
 import { useMemory } from '../context/MemoryContext'
 import {
-  readDailyEntry,
+  loadEntryForDate,
   writeDailyEntry,
   defaultEntry,
   getTodayDateString,
@@ -22,6 +22,26 @@ export function useDailyEntry() {
   const [saving, setSaving] = useState(false)
   const entryRef = useRef(null)
   const saverRef = useRef(null)
+
+  // Load today's entry when the folder or the date changes. entryRef is what
+  // updateEntry and commitEntry merge into, so it must be set with the state.
+  useEffect(() => {
+    let cancelled = false
+    const show = (loaded) => {
+      entryRef.current = loaded
+      setEntry(loaded)
+      setLoading(false)
+    }
+    if (!folderHandle) {
+      show(defaultEntry(today))
+      return undefined
+    }
+    setLoading(true)
+    loadEntryForDate(folderHandle, today)
+      .then((loaded) => { if (!cancelled) show(loaded) })
+      .catch(() => { if (!cancelled) show(defaultEntry(today)) })
+    return () => { cancelled = true }
+  }, [folderHandle, today])
 
   // One saver per folder: debounced autosave + immediate flush, writes in order.
   useEffect(() => {
