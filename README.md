@@ -65,6 +65,8 @@ The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaiz
 2. Read the welcome, then **choose a folder** for your records. An empty folder or an unzipped backup both work.
 3. Watch the diya light, and close your first day.
 
+**On a phone:** open the link in Chrome and choose *Install app* (or *Add to Home screen*) from the menu. Kaizen then opens fullscreen from its own icon and works with no network. Install *before* your first night: on some phones (iPhone, at least) the installed app keeps its own storage, separate from the browser. If you already have entries in the browser, use *Back up now* first and restore the ZIP in the installed app.
+
 <p align="center">
   <img src="docs/images/diya.jpg" alt="A clay diya glowing on a stone pedestal" width="70%">
 </p>
