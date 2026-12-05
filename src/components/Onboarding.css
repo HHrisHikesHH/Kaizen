@@ -79,3 +79,6 @@
   color: var(--color-muted);
   margin-top: 1rem;
 }
+
+.onboarding__restore { display: block; margin-top: 1.5rem; cursor: pointer; }
+.onboarding__restore-link { color: var(--color-glow); text-decoration: underline; text-underline-offset: 3px; }

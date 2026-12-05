@@ -3,6 +3,13 @@
  * File System Access API: handle can be stored and reused with permission.
  */
 
+import {
+  getStoredMode,
+  openPrivateStore,
+  rememberPrivateMode,
+  requestPersistence,
+} from './storageBackend'
+
 const DB_NAME = 'kaizen-memory'
 const STORE_NAME = 'store'
 const HANDLE_KEY = 'folderHandle'
@@ -29,6 +36,7 @@ export async function saveFolderHandle(handle) {
 }
 
 export async function getFolderHandle() {
+  if (getStoredMode() === 'private') return openPrivateStore()
   const db = await openDB()
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly')
@@ -75,7 +83,7 @@ export async function checkMemoryFile(handle) {
  * Resolves 'existing' or 'created'. Rejects (without writing) when the check
  * fails for any reason other than NotFoundError, or when the write fails.
  */
-export async function initializeMemoryFileIfMissing(handle, data = defaultMemoryData()) {
+export async function initializeMemoryFileIfMissing(handle, data = defaultMemoryData(), { exclusive = true } = {}) {
   const check = await checkMemoryFile(handle)
   if (check.status === 'exists') return 'existing'
   if (check.status === 'error') throw check.error
@@ -90,9 +98,11 @@ export async function initializeMemoryFileIfMissing(handle, data = defaultMemory
   // open this rejects with NoModificationAllowedError. That error is passed
   // up: the connection fails closed, with no fallback to the default (siloed)
   // mode. It does not stop other programs or sync clients writing the file.
-  const writable = await fileHandle.createWritable({ mode: 'exclusive' })
+  // The browser's private storage (exclusive: false) belongs to this site alone and not every
+  // browser that offers it knows the `mode` option, so there the lock is skipped.
+  const writable = await fileHandle.createWritable(exclusive ? { mode: 'exclusive' } : undefined)
   try {
-    await assertExclusiveWriterHeld(fileHandle)
+    if (exclusive) await assertExclusiveWriterHeld(fileHandle)
     // createWritable() writes to a swap file and close() replaces whatever is
     // at the path, so check again just before committing: if anything changed
     // the file meanwhile (a sync client, another program), discard our write.
@@ -152,7 +162,10 @@ async function assertExclusiveWriterHeld(fileHandle) {
  *      or { ok: false, reason: 'missing' }
  *      or { ok: false, reason: 'error', stage: 'check' | 'create' | 'remember', error }.
  */
-export async function connectChosenFolder(handle, { createIfMissing = true, saveHandle = saveFolderHandle } = {}) {
+export async function connectChosenFolder(
+  handle,
+  { createIfMissing = true, saveHandle = saveFolderHandle, exclusive = true } = {}
+) {
   let stage = 'check'
   try {
     const check = await checkMemoryFile(handle)
@@ -160,13 +173,35 @@ export async function connectChosenFolder(handle, { createIfMissing = true, save
     if (check.status === 'missing' && !createIfMissing) return { ok: false, reason: 'missing' }
 
     stage = 'create'
-    const memory = check.status === 'exists' ? 'existing' : await initializeMemoryFileIfMissing(handle)
+    const memory = check.status === 'exists' ? 'existing' : await initializeMemoryFileIfMissing(handle, undefined, { exclusive })
     stage = 'remember'
     await saveHandle(handle)
     return { ok: true, memory }
   } catch (error) {
     return { ok: false, reason: 'error', stage, error }
   }
+}
+
+/**
+ * Use the browser's private storage as the memory (phones, and browsers without a folder picker).
+ * Same result shape as connectChosenFolder; on success returns the handle too.
+ */
+export async function connectPrivateStore() {
+  let handle
+  try {
+    handle = await openPrivateStore()
+  } catch (error) {
+    return { ok: false, reason: 'error', stage: 'check', error }
+  }
+  const result = await connectChosenFolder(handle, {
+    exclusive: false,
+    saveHandle: async () => rememberPrivateMode(),
+  })
+  if (result.ok) {
+    requestPersistence() // a request; Settings shows whether the browser agreed
+    return { ...result, handle }
+  }
+  return result
 }
 
 /**
