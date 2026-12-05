@@ -185,7 +185,7 @@ export function SundayPage() {
           Return on Sunday morning with an open mind.
           Your week will be waiting for you.
         </p>
-        <p className="sunday-page__closed-days">{daysUntil} days until Sunday</p>
+        <p className="sunday-page__closed-days">{daysUntil} {daysUntil === 1 ? 'day' : 'days'} until Sunday</p>
       </div>
     )
   }
