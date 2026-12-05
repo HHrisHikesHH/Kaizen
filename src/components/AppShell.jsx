@@ -117,6 +117,7 @@ export function AppShell() {
               aria-label={label}
             >
               <NavIcon icon={icon} />
+              <span className="app-shell__label">{label}</span>
               {showDot && hasIncompleteTodayIntentions && (
                 <span className="app-shell__nav-dot" aria-hidden />
               )}
@@ -132,6 +133,7 @@ export function AppShell() {
           aria-label="Memory & Practice"
         >
           <NavIcon icon="settings" />
+          <span className="app-shell__label">Memory</span>
         </NavLink>
       </aside>
       <main className="app-shell__main">

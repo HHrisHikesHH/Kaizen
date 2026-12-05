@@ -50,16 +50,6 @@
   gap: 0.25rem;
 }
 
-@media (max-width: 1023px) {
-  .app-shell__sidebar {
-    display: none;
-  }
-
-  .app-shell__main {
-    margin-left: 0;
-  }
-}
-
 .app-shell__nav-link {
   display: flex;
   align-items: center;
@@ -125,6 +115,8 @@
   color: var(--color-muted);
 }
 
+.app-shell__label { display: none; }
+
 .app-shell__main {
   margin-left: 56px;
   min-height: 100vh;
@@ -148,5 +140,49 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Phones and tablets: the sidebar becomes a bottom tab bar with visible labels. */
+@media (max-width: 1023px) {
+  .app-shell__sidebar {
+    z-index: 5;
+    width: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
+    align-items: stretch;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border-right: none;
+    border-top: 1px solid var(--color-stone);
+  }
+  .app-shell__nav-main {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 0;
+    flex: 5 1 0;
+  }
+  .app-shell__nav-link,
+  .app-shell__nav-link--settings {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 2px;
+    width: auto;
+    height: auto;
+    min-height: 56px;
+    margin-top: 0;
+    border-left: none;
+    border-top: 2px solid transparent;
+  }
+  .app-shell__nav-link--active { border-left-color: transparent; border-top-color: var(--color-flame); }
+  .app-shell__nav-link--settings.app-shell__nav-link--active { color: var(--color-flame); }
+  .app-shell__label { display: block; font-family: var(--font-body); font-size: 0.8rem; }
+  .app-shell__nav-link--settings .app-shell__icon { width: 22px; height: 22px; }
+  .app-shell__nav-dot { top: 8px; right: calc(50% - 18px); }
+  .app-shell__main {
+    margin-left: 0;
+    padding: 1.25rem 1rem calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
