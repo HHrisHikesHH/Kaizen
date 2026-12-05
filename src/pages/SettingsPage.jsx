@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useMemory } from '../context/MemoryContext'
 import { createMemoryBackup, estimateMemorySize } from '../utils/backupManager'
 import { connectChosenFolder, describeConnectError, readMemoryFile, updateMemoryFile } from '../utils/memoryStore'
+import { canPickFolder, getLastBackup, isPersisted, isPrivateHandle, requestPersistence } from '../utils/storageBackend'
+import { restoreMemoryBackup } from '../utils/restoreBackup'
 import './SettingsPage.css'
 
 export function SettingsPage() {
@@ -13,11 +15,34 @@ export function SettingsPage() {
   const [reconnectMessage, setReconnectMessage] = useState(null)
   const [showNewFolderWarning, setShowNewFolderWarning] = useState(false)
   const [pendingHandle, setPendingHandle] = useState(null)
+  const [persisted, setPersisted] = useState(null)
+  const [lastBackup, setLastBackup] = useState(() => getLastBackup())
+  const [restoreMessage, setRestoreMessage] = useState(null)
+  const isPrivate = isPrivateHandle(folderHandle)
 
   useEffect(() => {
     if (!folderHandle) return
     estimateMemorySize(folderHandle).then(setMemorySize)
   }, [folderHandle])
+
+  useEffect(() => {
+    if (!isPrivate) return
+    requestPersistence().then(() => isPersisted()).then(setPersisted)
+  }, [isPrivate])
+
+  const handleRestore = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file || !folderHandle) return
+    setRestoreMessage('Restoring…')
+    try {
+      const { files } = await restoreMemoryBackup(file, folderHandle)
+      setRestoreMessage(`Restored ${files} files. Reopen Kaizen's pages to see them.`)
+      estimateMemorySize(folderHandle).then(setMemorySize)
+    } catch (err) {
+      setRestoreMessage(err?.message || 'That backup could not be restored.')
+    }
+  }
 
   useEffect(() => {
     if (!folderHandle) return
@@ -32,6 +57,7 @@ export function SettingsPage() {
     try {
       await createMemoryBackup(folderHandle)
       setBackupStatus('safe')
+      setLastBackup(getLastBackup())
       setTimeout(() => setBackupStatus(null), 2800)
     } catch {
       setBackupStatus(null)
@@ -96,15 +122,16 @@ export function SettingsPage() {
     })
   }
 
-  const folderName = folderHandle?.name ?? '—'
+  const folderName = isPrivate ? 'this browser (private storage)' : folderHandle?.name ?? '—'
 
   return (
     <div className="settings-page">
       <header className="settings-page__header">
         <h1 className="settings-page__title">Memory & Practice</h1>
         <p className="settings-page__subtitle">
-          Everything Kaizen knows about you lives in the folder you chose.
-          Guard it. It is yours alone.
+          {isPrivate
+            ? 'Everything Kaizen knows about you lives inside this browser. Guard it. It is yours alone.'
+            : 'Everything Kaizen knows about you lives in the folder you chose. Guard it. It is yours alone.'}
         </p>
       </header>
 
@@ -112,6 +139,21 @@ export function SettingsPage() {
         <h2 className="settings-page__section-head">Your memory</h2>
         <p className="settings-page__folder">Connected to: {folderName}</p>
         <p className="settings-page__size">Your memory contains approximately {memorySize}</p>
+        {isPrivate && (
+          <div className="settings-page__notice" role="note">
+            <p>
+              These files are invisible and live only in this browser on this device.
+              Clearing this site&apos;s data, or removing the browser, erases them.
+              {persisted === true && ' Your browser has agreed to protect this storage, but a backup is still your real safety.'}
+              {persisted === false && " Your browser hasn't promised to protect this storage."}
+            </p>
+            <p>
+              {lastBackup
+                ? `Last backup: ${new Date(lastBackup).toLocaleDateString()}.`
+                : 'No backup yet.'}
+            </p>
+          </div>
+        )}
         {reconnectMessage && (
           <p className="settings-page__message">{reconnectMessage}</p>
         )}
@@ -124,16 +166,25 @@ export function SettingsPage() {
           >
             {backupStatus === 'preparing' && 'Preparing your memory…'}
             {backupStatus === 'safe' && 'Your memory is safe. →'}
-            {!backupStatus && 'Download memory as ZIP →'}
+            {!backupStatus && (isPrivate ? 'Back up now (download ZIP) →' : 'Download memory as ZIP →')}
           </button>
-          <button
-            type="button"
-            className="settings-page__link settings-page__link--ash"
-            onClick={handleConnectDifferent}
-          >
-            Connect a different folder →
-          </button>
+          {canPickFolder() && (
+            <button
+              type="button"
+              className="settings-page__link settings-page__link--ash"
+              onClick={handleConnectDifferent}
+            >
+              Connect a different folder →
+            </button>
+          )}
+          {isPrivate && (
+            <label className="settings-page__link settings-page__link--ash settings-page__file">
+              Restore from a backup ZIP →
+              <input type="file" accept=".zip,application/zip" onChange={handleRestore} hidden />
+            </label>
+          )}
         </div>
+        {restoreMessage && <p className="settings-page__message">{restoreMessage}</p>}
       </section>
 
       <section className="settings-page__section">
@@ -142,12 +193,11 @@ export function SettingsPage() {
           <p>If you are opening Kaizen on a new device:</p>
           <ol>
             <li>Transfer your kaizen-memory ZIP file to this device</li>
-            <li>Extract the ZIP — you will have a folder</li>
-            <li>Open Kaizen in Chrome</li>
-            <li>When asked to choose a folder, select that extracted folder</li>
+            <li>Open Kaizen on the new device</li>
+            <li>On a phone, or when asked where to keep your memory, choose &quot;Restore a backup ZIP&quot; and pick the file. On Chrome with a folder, extract the ZIP and choose that folder instead.</li>
             <li>Your entire practice will be exactly as you left it</li>
           </ol>
-          <p>Your data has never left your devices. There is no account. There is no server. There is only the folder.</p>
+          <p>Your data has never left your devices. There is no account. There is no server. There are only your files.</p>
         </div>
       </section>
 

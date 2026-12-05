@@ -1,10 +1,8 @@
-import { useState } from 'react'
 import { HashRouter, Routes, Route } from 'react-router-dom'
-import { useIsMobile } from './hooks/useIsMobile'
 import { useMemoryFolder } from './hooks/useMemoryFolder'
 import { useDiyaEntry } from './hooks/useDiyaEntry'
 import { MemoryProvider } from './context/MemoryContext'
-import { MobileWall } from './components/MobileWall'
+import { getStorageSupport } from './utils/storageBackend'
 import { Onboarding } from './components/Onboarding'
 import { DiyaEntry } from './components/DiyaEntry'
 import { AppShell } from './components/AppShell'
@@ -16,30 +14,13 @@ import { GrowthPage } from './pages/GrowthPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { BrowserWall } from './components/BrowserWall'
 
-const MOBILE_OVERRIDE_KEY = 'kaizen_allow_mobile'
-
 function App() {
-  const [mobileOverride, setMobileOverride] = useState(() =>
-    typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(MOBILE_OVERRIDE_KEY) : null
-  )
-  const isMobile = useIsMobile()
   const { folderHandle, setFolderHandle, loading } = useMemoryFolder()
   const hasFolder = !!folderHandle
   const { showDiya, finishDiya, checked } = useDiyaEntry(hasFolder && !loading)
 
-  if (typeof window !== 'undefined' && !('showDirectoryPicker' in window)) {
+  if (getStorageSupport() === 'none') {
     return <BrowserWall />
-  }
-
-  const handleMobileContinue = () => {
-    try {
-      sessionStorage.setItem(MOBILE_OVERRIDE_KEY, '1')
-    } catch (_) {}
-    setMobileOverride('1')
-  }
-
-  if (isMobile && !mobileOverride) {
-    return <MobileWall onContinue={handleMobileContinue} />
   }
 
   if (loading) {

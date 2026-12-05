@@ -33,3 +33,6 @@
   font-style: italic;
   color: var(--color-muted);
 }
+
+.locked-view__backup { margin-top: 2rem; font-size: 1rem; color: var(--color-muted); }
+.locked-view__backup a { color: var(--color-glow); }

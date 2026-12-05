@@ -25,16 +25,12 @@ export function BrowserWall() {
       <div className="browser-wall__icon">
         <UnlitDiyaIcon size={48} />
       </div>
-      <h1 className="browser-wall__title">Kaizen requires Chrome</h1>
+      <h1 className="browser-wall__title">This browser can&apos;t keep your memory yet</h1>
       <p className="browser-wall__body">
-        The way this app keeps your memory —
-        entirely on your device, under your control —
-        requires a feature that only Chrome currently supports.
+        Kaizen keeps everything on your device, with no account and no server.
+        To do that it needs a browser feature this one doesn&apos;t have.
         <br /><br />
-        This is intentional. Your practice stays with you,
-        not on any server.
-        <br /><br />
-        Open this page in Chrome to begin.
+        Open this page in Chrome or Edge (on a phone or a computer) to begin.
       </p>
     </div>
   )

@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { connectChosenFolder, describeConnectError } from '../utils/memoryStore'
+import { connectChosenFolder, connectPrivateStore, describeConnectError } from '../utils/memoryStore'
+import { canPickFolder } from '../utils/storageBackend'
+import { restoreMemoryBackup } from '../utils/restoreBackup'
 import './Onboarding.css'
 
 export function Onboarding({ onComplete, setFolderHandle }) {
@@ -33,6 +35,47 @@ export function Onboarding({ onComplete, setFolderHandle }) {
     }
   }
 
+  async function handleKeepInBrowser() {
+    setPicking(true)
+    setConnectError(null)
+    try {
+      const result = await connectPrivateStore()
+      if (!result.ok) {
+        console.error(result.error)
+        setConnectError(describeConnectError(result.error, result.stage))
+        return
+      }
+      setChosenHandle(result.handle)
+      setStep(3)
+    } finally {
+      setPicking(false)
+    }
+  }
+
+  async function handleRestoreBackup(e) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setPicking(true)
+    setConnectError(null)
+    try {
+      const result = await connectPrivateStore()
+      if (!result.ok) {
+        console.error(result.error)
+        setConnectError(describeConnectError(result.error, result.stage))
+        return
+      }
+      await restoreMemoryBackup(file, result.handle)
+      setChosenHandle(result.handle)
+      setStep(3)
+    } catch (err) {
+      console.error(err)
+      setConnectError(err?.message || 'That backup could not be restored. Nothing was changed.')
+    } finally {
+      setPicking(false)
+    }
+  }
+
   function handleFinish() {
     if (chosenHandle) setFolderHandle(chosenHandle)
     onComplete()
@@ -58,7 +101,7 @@ export function Onboarding({ onComplete, setFolderHandle }) {
           </>
         )}
 
-        {step === 2 && (
+        {step === 2 && (canPickFolder() ? (
           <>
             <h1 className="onboarding__heading">Where shall we keep your memory?</h1>
             <p className="onboarding__body">
@@ -72,18 +115,41 @@ export function Onboarding({ onComplete, setFolderHandle }) {
               type="button"
               className="onboarding__choose"
               onClick={handleChooseFolder}
-              disabled={picking || typeof showDirectoryPicker === 'undefined'}
+              disabled={picking}
             >
               {picking ? 'Choosing…' : 'Choose Folder'}
             </button>
             {connectError && (
               <p className="onboarding__hint" role="alert">{connectError}</p>
             )}
-            {typeof showDirectoryPicker === 'undefined' && (
-              <p className="onboarding__hint">Use Chrome to choose a folder.</p>
+          </>
+        ) : (
+          <>
+            <h1 className="onboarding__heading">Where shall we keep your memory?</h1>
+            <p className="onboarding__body">
+              Kaizen keeps everything on this device. No cloud. No servers. No one else.
+              <br /><br />
+              Here it will live inside this browser. You won&apos;t see the files, and
+              clearing this site&apos;s data will erase them. So download a backup now and
+              then. Kaizen will remind you.
+            </p>
+            <button
+              type="button"
+              className="onboarding__choose"
+              onClick={handleKeepInBrowser}
+              disabled={picking}
+            >
+              {picking ? 'Preparing…' : 'Keep it in this browser'}
+            </button>
+            <label className="onboarding__hint onboarding__restore">
+              Moving from another device? <span className="onboarding__restore-link">Restore a backup ZIP</span>
+              <input type="file" accept=".zip,application/zip" onChange={handleRestoreBackup} hidden />
+            </label>
+            {connectError && (
+              <p className="onboarding__hint" role="alert">{connectError}</p>
             )}
           </>
-        )}
+        ))}
 
         {step === 3 && (
           <>

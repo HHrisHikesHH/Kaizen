@@ -3,6 +3,7 @@
  */
 
 import JSZip from 'jszip'
+import { recordBackup } from './storageBackend'
 
 async function ensurePermission(handle) {
   if (handle?.queryPermission && (await handle.queryPermission({ mode: 'read' })) !== 'granted') {
@@ -47,7 +48,9 @@ export async function createMemoryBackup(folderHandle) {
   a.href = url
   a.download = `kaizen-memory-${dateStr}.zip`
   a.click()
-  URL.revokeObjectURL(url)
+  // Let the browser start the download before the link is released.
+  setTimeout(() => URL.revokeObjectURL(url), 10000)
+  recordBackup()
 }
 
 /**
