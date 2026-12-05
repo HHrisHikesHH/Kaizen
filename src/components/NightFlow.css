@@ -1,0 +1,204 @@
+/* Fullscreen, one thing per screen. Covers the app shell on purpose. */
+.night-flow {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-void);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow: hidden;
+  transition: opacity 1.5s ease;
+}
+
+.night-flow--fading { opacity: 0.0; }
+
+.night-flow__glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140vw;
+  height: 60%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(196, 98, 45, 0.10) 0%, transparent 70%);
+}
+
+.night-flow__back {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 0.5rem);
+  left: 0.5rem;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.night-flow__diya {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+  transition: margin 0.6s ease;
+}
+.night-flow__diya--large { margin-top: 18vh; }
+
+.night-flow__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 34rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  animation: night-flow-in 0.6s ease both;
+}
+
+@keyframes night-flow-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.night-flow__date {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--color-light);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.night-flow__quote {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.night-flow__title {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--color-light);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+.night-flow__title--question { font-size: 1.5rem; }
+
+.night-flow__hint {
+  font-size: 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.night-flow__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.night-flow__chip {
+  min-height: 48px;
+  padding: 0.6rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--color-parchment);
+  background: transparent;
+  border: 1px solid var(--color-ash);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.night-flow__chip--on {
+  color: var(--color-light);
+  background: rgba(196, 98, 45, 0.18);
+  border-color: var(--color-flame);
+}
+
+.night-flow__own-word,
+.night-flow__field,
+.night-flow__ifthen input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.1rem; /* >=16px avoids iOS zoom on focus */
+  line-height: 1.5;
+  color: var(--color-light);
+  background: var(--color-deep);
+  border: 1px solid var(--color-stone);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  resize: none;
+  outline: none;
+}
+.night-flow__own-word { text-align: center; }
+.night-flow__field:focus,
+.night-flow__own-word:focus,
+.night-flow__ifthen input:focus { border-color: var(--color-ember); }
+.night-flow__field::placeholder,
+.night-flow__own-word::placeholder,
+.night-flow__ifthen input::placeholder { color: var(--color-muted); }
+
+.night-flow__ifthen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+}
+
+.night-flow__intentions { margin-top: 0.5rem; }
+
+.night-flow__primary {
+  align-self: center;
+  min-height: 48px;
+  margin-top: 0.5rem;
+  padding: 0.75rem 2rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--color-light);
+  background: transparent;
+  border: 1px solid var(--color-flame);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.night-flow__primary--soft { animation: night-flow-in 1.2s ease both; }
+.night-flow__primary--rest { color: var(--color-glow); }
+
+.night-flow__dots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.75rem 0 1rem;
+}
+.night-flow__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-ash);
+  opacity: 0.5;
+}
+.night-flow__dot--done { background: var(--color-ember); opacity: 1; }
+.night-flow__dot--now { background: var(--color-glow); opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .night-flow__stage, .night-flow__primary--soft { animation: none; }
+  .night-flow, .night-flow__diya { transition: none; }
+}

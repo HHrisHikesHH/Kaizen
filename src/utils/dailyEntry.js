@@ -48,6 +48,8 @@ export function defaultEntry(dateStr) {
       timeSpent: 0,
     },
     mood: '',
+    threeGood: ['', '', ''],
+    tomorrow: { thing: '', ifCue: '', thenAction: '' },
     closingWord: '',
     divaExtinguished: false,
   }

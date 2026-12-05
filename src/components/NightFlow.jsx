@@ -1,0 +1,269 @@
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { DiyaVideo } from './DiyaVideo'
+import { TodayIntentions } from './TodayIntentions'
+import { formatDateDisplay, getDayOfYear } from '../utils/dailyEntry'
+import { DAILY_QUOTES } from '../utils/quotes'
+import { questionForMood } from '../utils/nightQuestions'
+import './NightFlow.css'
+
+export const MOOD_OPTIONS = ['at peace', 'grateful', 'unclear', 'unsettled', 'heavy']
+
+const TEND_HABITS = [
+  { key: 'eating', label: 'Nourishment' },
+  { key: 'movement', label: 'Movement' },
+  { key: 'reading', label: 'Reading' },
+  { key: 'meditation', label: 'Stillness' },
+]
+
+const STEPS = ['settle', 'mood', 'tend', 'good', 'reflect', 'tomorrow']
+const MOOD_ADVANCE_MS = 350
+
+function AutoTextarea({ value, onChange, placeholder, minRows = 1, autoFocus = false, label }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight}px`
+  }, [value])
+  useEffect(() => {
+    if (autoFocus && ref.current) ref.current.focus({ preventScroll: true })
+  }, [autoFocus])
+  return (
+    <textarea
+      ref={ref}
+      className="night-flow__field"
+      aria-label={label}
+      placeholder={placeholder}
+      value={value}
+      rows={minRows}
+      onChange={(e) => onChange(e.target.value)}
+    />
+  )
+}
+
+/**
+ * The nightly ritual, one thing per screen. Everything autosaves through
+ * updateEntry; `onComplete` hands over to the closing sequence.
+ */
+export function NightFlow({
+  entry,
+  updateEntry,
+  updateHabit,
+  onJournalChange,
+  todayIntentions,
+  onToggleIntention,
+  onComplete,
+  extinguishing,
+}) {
+  const [stepIndex, setStepIndex] = useState(0)
+  const step = STEPS[stepIndex]
+  const advanceTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(advanceTimer.current), [])
+
+  const next = useCallback(() => setStepIndex((i) => Math.min(i + 1, STEPS.length - 1)), [])
+  const back = useCallback(() => setStepIndex((i) => Math.max(i - 1, 0)), [])
+
+  const dayOfYear = getDayOfYear(entry.date)
+  const quote = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length]
+
+  const chooseMood = (mood) => {
+    const journalStarted = (entry.journal?.entry ?? '').trim().length > 0
+    updateEntry(
+      journalStarted
+        ? { mood }
+        : { mood, journal: { prompt: questionForMood(mood, dayOfYear) } }
+    )
+    clearTimeout(advanceTimer.current)
+    advanceTimer.current = setTimeout(next, MOOD_ADVANCE_MS)
+  }
+
+  const setGood = (i, text) => {
+    const list = Array.isArray(entry.threeGood) ? [...entry.threeGood] : ['', '', '']
+    list[i] = text
+    updateEntry({ threeGood: list })
+  }
+
+  const tomorrow = entry.tomorrow ?? { thing: '', ifCue: '', thenAction: '' }
+  const setTomorrow = (patch) => updateEntry({ tomorrow: { ...tomorrow, ...patch } })
+
+  const good = Array.isArray(entry.threeGood) ? entry.threeGood : ['', '', '']
+  const isCustomMood = entry.mood && !MOOD_OPTIONS.includes(entry.mood)
+
+  return (
+    <div className={`night-flow ${extinguishing ? 'night-flow--fading' : ''}`}>
+      <div className="night-flow__glow" aria-hidden />
+
+      {step !== 'settle' && (
+        <button type="button" className="night-flow__back" onClick={back} aria-label="Back">
+          ←
+        </button>
+      )}
+
+      <div className={`night-flow__diya night-flow__diya--${step === 'settle' ? 'large' : 'small'}`} aria-hidden>
+        <DiyaVideo
+          width={step === 'settle' ? 200 : 88}
+          height={step === 'settle' ? 200 : 88}
+          showGlow
+          extinguishing={extinguishing}
+        />
+      </div>
+
+      <main className="night-flow__stage" key={step}>
+        {step === 'settle' && (
+          <>
+            <p className="night-flow__date">{formatDateDisplay(entry.date)}</p>
+            <p className="night-flow__quote">{quote}</p>
+            <button type="button" className="night-flow__primary night-flow__primary--soft" onClick={next}>
+              Begin
+            </button>
+          </>
+        )}
+
+        {step === 'mood' && (
+          <>
+            <h1 className="night-flow__title">How do you feel as you close today?</h1>
+            <div className="night-flow__chips" role="group" aria-label="Mood">
+              {MOOD_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  className={`night-flow__chip ${entry.mood === opt ? 'night-flow__chip--on' : ''}`}
+                  aria-pressed={entry.mood === opt}
+                  onClick={() => chooseMood(opt)}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+            <input
+              type="text"
+              className="night-flow__own-word"
+              placeholder="or your own word"
+              aria-label="Your own word for tonight"
+              value={isCustomMood ? entry.mood : ''}
+              onChange={(e) => updateEntry({ mood: e.target.value.trim() ? e.target.value : '' })}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && isCustomMood) next()
+              }}
+            />
+            {isCustomMood && (
+              <button type="button" className="night-flow__primary" onClick={next}>
+                Next
+              </button>
+            )}
+          </>
+        )}
+
+        {step === 'tend' && (
+          <>
+            <h1 className="night-flow__title">What did you tend to today?</h1>
+            <div className="night-flow__chips" role="group" aria-label="Habits">
+              {TEND_HABITS.map(({ key, label }) => {
+                const data = entry.habits?.[key] ?? { logged: false }
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`night-flow__chip ${data.logged ? 'night-flow__chip--on' : ''}`}
+                    aria-pressed={!!data.logged}
+                    onClick={() => updateHabit(key, { ...data, logged: !data.logged })}
+                  >
+                    {label}
+                  </button>
+                )
+              })}
+            </div>
+            {todayIntentions.length > 0 && (
+              <div className="night-flow__intentions">
+                <TodayIntentions intentions={todayIntentions} onToggle={onToggleIntention} />
+              </div>
+            )}
+            <button type="button" className="night-flow__primary" onClick={next}>
+              Next
+            </button>
+          </>
+        )}
+
+        {step === 'good' && (
+          <>
+            <h1 className="night-flow__title">Three good things from today</h1>
+            <p className="night-flow__hint">Small is fine. Leave blank what doesn&apos;t come.</p>
+            {[0, 1, 2].map((i) => (
+              <AutoTextarea
+                key={i}
+                label={`Good thing ${i + 1}`}
+                placeholder={`${i + 1}.`}
+                value={good[i] ?? ''}
+                onChange={(t) => setGood(i, t)}
+              />
+            ))}
+            <button type="button" className="night-flow__primary" onClick={next}>
+              Next
+            </button>
+          </>
+        )}
+
+        {step === 'reflect' && (
+          <>
+            <h1 className="night-flow__title night-flow__title--question">
+              {entry.journal?.prompt || questionForMood(entry.mood, dayOfYear)}
+            </h1>
+            <AutoTextarea
+              label="Your answer"
+              placeholder="A line or two is enough."
+              minRows={4}
+              value={entry.journal?.entry ?? ''}
+              onChange={onJournalChange}
+            />
+            <button type="button" className="night-flow__primary" onClick={next}>
+              Next
+            </button>
+          </>
+        )}
+
+        {step === 'tomorrow' && (
+          <>
+            <h1 className="night-flow__title">Tomorrow&apos;s one thing</h1>
+            <AutoTextarea
+              label="Tomorrow's one thing"
+              placeholder="The one thing that would make tomorrow count"
+              value={tomorrow.thing}
+              onChange={(t) => setTomorrow({ thing: t })}
+            />
+            <p className="night-flow__hint">Optional: when will you do it?</p>
+            <div className="night-flow__ifthen">
+              <span>If</span>
+              <input
+                type="text"
+                aria-label="If this happens"
+                placeholder="I finish breakfast"
+                value={tomorrow.ifCue}
+                onChange={(e) => setTomorrow({ ifCue: e.target.value })}
+              />
+              <span>then I will</span>
+              <input
+                type="text"
+                aria-label="Then I will do this"
+                placeholder="start it for ten minutes"
+                value={tomorrow.thenAction}
+                onChange={(e) => setTomorrow({ thenAction: e.target.value })}
+              />
+            </div>
+            <p className="night-flow__hint night-flow__hint--close">The day is complete.</p>
+            <button type="button" className="night-flow__primary night-flow__primary--rest" onClick={onComplete}>
+              Rest now →
+            </button>
+          </>
+        )}
+      </main>
+
+      <div className="night-flow__dots" aria-hidden>
+        {STEPS.slice(1).map((s, i) => (
+          <span key={s} className={`night-flow__dot ${i < stepIndex ? 'night-flow__dot--done' : ''} ${i + 1 === stepIndex ? 'night-flow__dot--now' : ''}`} />
+        ))}
+      </div>
+    </div>
+  )
+}
