@@ -100,6 +100,17 @@ export async function readDailyEntry(handle, dateStr) {
 }
 
 /**
+ * Today's entry as the Home page should start from: what is saved in the
+ * folder (over the defaults, so older files gain any newer fields), or a
+ * fresh default entry when nothing is saved or the folder can't be read.
+ */
+export async function loadEntryForDate(handle, dateStr) {
+  const saved = await readDailyEntry(handle, dateStr)
+  const base = defaultEntry(dateStr)
+  return saved && typeof saved === 'object' ? { ...base, ...saved } : base
+}
+
+/**
  * Write daily entry to the user's folder. Creates YYYY/MM/ if needed.
  * Returns true once the file is committed, false if the write failed.
  */
