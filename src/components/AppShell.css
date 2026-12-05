@@ -129,6 +129,9 @@
 }
 
 .page-transition {
+  /* Decorative glows are wider than a phone; clip them so focusing a field
+     can't scroll the page sideways. */
+  overflow-x: clip;
   animation: page-enter 400ms ease-out 50ms both;
 }
 
