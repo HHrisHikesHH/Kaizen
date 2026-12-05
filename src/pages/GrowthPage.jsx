@@ -160,7 +160,7 @@ export function GrowthPage() {
       <div className="growth">
         <div className="growth__glow" aria-hidden />
         <div className="growth__inner">
-          <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-ash)', textAlign: 'center' }}>Loading…</p>
+          <p style={{ fontFamily: 'var(--font-body)', color: 'var(--color-muted)', textAlign: 'center' }}>Loading…</p>
         </div>
       </div>
     )
@@ -637,7 +637,7 @@ function PasteModal({ type, payload, packageText, error, onPasteChange, onSubmit
     <div className="paste-modal" onClick={onClose}>
       <div className="paste-modal__box" onClick={(e) => e.stopPropagation()}>
         <h2 className="paste-modal__title">Paste back: {label}</h2>
-        <p style={{ padding: '0 24px 12px', fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--color-ash)' }}>
+        <p style={{ padding: '0 24px 12px', fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--color-muted)' }}>
           Copy the context below to your AI, have the conversation, then paste the closing notes block here.
         </p>
         <div style={{ padding: '0 24px' }}>

@@ -50,7 +50,7 @@ function App() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: 'var(--color-ash)',
+        color: 'var(--color-muted)',
         fontFamily: 'var(--font-body)',
       }}>
         …

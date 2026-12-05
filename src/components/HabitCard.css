@@ -66,7 +66,7 @@
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .habit-card__question {
@@ -95,7 +95,7 @@
 }
 
 .habit-card__number::placeholder {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .habit-card__note {
@@ -111,12 +111,12 @@
 }
 
 .habit-card__note::placeholder {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .habit-card__hint {
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
 }

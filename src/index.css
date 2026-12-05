@@ -8,7 +8,8 @@
   --color-flame: #c4622d;
   --color-gold: #d4922a;
   --color-glow: #e8c17a;
-  --color-ash: #6b5d4f;
+  --color-ash: #6b5d4f; /* decorative only (3.2:1); not for text */
+  --color-muted: #938471; /* secondary text: 5.5:1 on void, 4.9:1 on stone */
   --color-parchment: #c9b99a;
   --color-light: #ede0c8;
 

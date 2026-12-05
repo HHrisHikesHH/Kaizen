@@ -6,7 +6,7 @@
 .closing-section__word-label {
   font-family: var(--font-heading);
   font-size: 1rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-bottom: 0.75rem;
 }
 
@@ -20,7 +20,7 @@
 .closing-section__mood-btn {
   font-family: var(--font-body);
   font-size: 1rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   background: none;
   border: none;
   cursor: pointer;
@@ -51,7 +51,7 @@
 }
 
 .closing-section__mood-custom::placeholder {
-  color: var(--color-ash);
+  color: var(--color-muted);
   font-style: italic;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .closing-section__closing-word::placeholder {
-  color: var(--color-ash);
+  color: var(--color-muted);
 }
 
 .closing-section__rest {

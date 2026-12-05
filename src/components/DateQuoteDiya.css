@@ -36,7 +36,7 @@
 .date-quote-diya__date {
   font-family: var(--font-heading);
   font-size: 0.95rem;
-  color: var(--color-ash);
+  color: var(--color-muted);
   margin-bottom: 0.5rem;
   text-align: center;
 }
@@ -45,14 +45,14 @@
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-style: italic;
-  color: var(--color-ash);
+  color: var(--color-muted);
   line-height: 1.6;
   margin-bottom: 1rem;
   text-align: center;
 }
 
 .date-quote-diya__flame {
-  color: var(--color-ash);
+  color: var(--color-muted);
   display: flex;
   justify-content: center;
   animation: diya-pulse 2.5s ease-in-out infinite;
