@@ -36,6 +36,7 @@ export function nightFromEntry(day, entry, intentions = []) {
   return {
     day,
     logged,
+    minimal: logged && !!entry?.minimal,
     mood: str(entry?.mood),
     tend,
     threeGood: Array.isArray(entry?.threeGood) ? entry.threeGood.map(str).filter(Boolean) : [],
@@ -90,6 +91,7 @@ export function buildExport(collected, { hideWords = [], oneThingDone = {} } = {
     const out = {
       day: n.day,
       logged: true,
+      ...(n.minimal ? { minimal: true } : {}),
       mood: n.mood ? clean(n.mood) : '',
       tended: TEND_KEYS.filter(({ key }) => n.tend[key]).map(({ label }) => label),
       threeGood: n.threeGood.map(clean),
@@ -128,6 +130,7 @@ export function buildPrompt(payload) {
     '- Describe; do not judge. No advice, diagnosis, therapy language, praise or blame.',
     '- Use only the data below. If there is too little, return empty arrays.',
     '- A night with "logged": false was not logged. Do not guess why.',
+    '- A night with "minimal": true was a short close chosen by the person (mood and one good thing). It is a complete night. Do not treat its empty fields as missed.',
     '- Placeholders like [name], [email] and [number] hide personal details. Keep them as they are; never guess what they hide.',
     '- If the data describes a risk of harm to the person or anyone else, make the first "gaps" entry: "Some of this week sounded hard. Please reach out to someone you trust, a doctor, or a local crisis line."',
     '',
@@ -167,6 +170,7 @@ export function weekStats(collected, oneThingDone = {}) {
   }))
   return {
     nightsLogged: nights.filter((n) => n.logged).length,
+    shortNights: nights.filter((n) => n.minimal).length,
     moods: nights.map((n) => ({ day: n.day, logged: n.logged, mood: n.logged ? n.mood : '' })),
     tend,
     oneThings,

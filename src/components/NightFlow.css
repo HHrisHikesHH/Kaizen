@@ -165,6 +165,31 @@
 
 .night-flow__intentions { margin-top: 0.5rem; }
 
+/* Quiet text-style action: present, never pushy. */
+.night-flow__quiet {
+  align-self: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-muted);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-decoration-color: var(--color-ash);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.night-flow__quiet--pass { margin-top: 1.5rem; }
+.night-flow__pass-note {
+  margin-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+  text-align: center;
+}
+.night-flow__pass-note .night-flow__quiet { min-height: 0; padding: 0.25rem; }
+
 .night-flow__primary {
   align-self: center;
   min-height: 48px;

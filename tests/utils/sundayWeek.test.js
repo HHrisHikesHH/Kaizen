@@ -151,3 +151,30 @@ describe('week document storage', () => {
     expect(await countWeekDocs(fs.root)).toBe(1)
   })
 })
+
+describe('let today pass (minimal nights)', () => {
+  const full = night({ mood: 'at peace', threeGood: ['tea', '', ''] })
+  const short = night({ mood: 'heavy', minimal: true, threeGood: ['slept early', '', ''] })
+
+  it('a minimal night is logged and marked minimal; old entries without the field are not', () => {
+    expect(nightFromEntry('Mon', short)).toMatchObject({ logged: true, minimal: true, threeGood: ['slept early'] })
+    const old = { ...full }
+    delete old.minimal
+    expect(nightFromEntry('Tue', old)).toMatchObject({ logged: true, minimal: false })
+  })
+
+  it('an unfinished minimal night does not count', () => {
+    expect(nightFromEntry('Mon', { ...short, sessionComplete: false })).toMatchObject({ logged: false, minimal: false })
+  })
+
+  it('counts as a full night in the stats and is flagged for the AI', () => {
+    const collected = { id: '2026-W49', nights: DAYS.map((d, i) => nightFromEntry(d, i < 2 ? short : i < 4 ? full : null)) }
+    const s = weekStats(collected)
+    expect(s.nightsLogged).toBe(4)
+    expect(s.shortNights).toBe(2)
+    const { payload } = buildExport(collected)
+    expect(payload.nights[0]).toMatchObject({ logged: true, minimal: true })
+    expect(payload.nights[2].minimal).toBeUndefined()
+    expect(buildPrompt(payload)).toContain('"minimal": true was a short close')
+  })
+})

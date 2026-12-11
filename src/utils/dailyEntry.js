@@ -34,6 +34,7 @@ export function defaultEntry(dateStr) {
     date: dateStr,
     dayOfWeek,
     sessionComplete: false,
+    minimal: false,
     habits: {
       eating: { logged: false, note: '' },
       movement: { logged: false, note: '' },
