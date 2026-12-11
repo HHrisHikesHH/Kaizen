@@ -1,33 +1,33 @@
 /**
- * The five precepts, reviewed each night in the spirit of MN 61: look,
- * note a slip plainly in your own words, begin again. Never a number or a
- * grade on the night screens.
+ * The five trainings, reviewed each night in the spirit of MN 61: look,
+ * note anything to return to plainly in your own words, begin again.
+ * Never a number or a grade on the night screens.
  *
  * Stored on the daily entry as
- *   precepts: { killing, stealing, sexual, speech, intoxicants: { kept, note? } }
+ *   precepts: { life, giving, relationships, speech, clarity: { kept, note? } }
  * The field is absent until the person passes the tend screen, so older
  * entries read as "not recorded", never as "kept".
  */
 
 export const PRECEPTS = [
-  { key: 'killing', label: 'Killing', full: 'Abstain from killing' },
-  { key: 'stealing', label: 'Stealing', full: 'Abstain from stealing' },
-  { key: 'sexual', label: 'Sexual misconduct', full: 'Abstain from sexual misconduct' },
-  { key: 'speech', label: 'False speech', full: 'Abstain from false speech' },
-  { key: 'intoxicants', label: 'Intoxicants', full: 'Abstain from intoxicants' },
+  { key: 'life', label: 'Protecting life', full: 'Protect life; be kind to living beings' },
+  { key: 'giving', label: 'Generosity', full: 'Take only what is freely given; be generous' },
+  { key: 'relationships', label: 'Respectful relationships', full: 'Keep relationships respectful and caring' },
+  { key: 'speech', label: 'Truthful speech', full: 'Speak truthfully and kindly' },
+  { key: 'clarity', label: 'Clear mind', full: 'Keep the mind clear' },
 ]
 
 export const PRECEPT_KEYS = PRECEPTS.map((p) => p.key)
 export const NOTE_MAX = 500
 
-/** Hand-written lines shown after a slip. No AI, no judgement. */
+/** Hand-written lines shown after a training is marked to return to. Warm, short, no AI. */
 export const COMPASSION_LINES = [
-  'Noticed is the first step. Begin again tomorrow.',
+  'Noticing is the first step. Begin again tomorrow.',
+  'Tomorrow is a fresh start.',
   'Seeing it clearly is the practice. Rest now.',
-  'Speak to yourself as you would to a friend who slipped.',
-  'One slip does not undo the path. Tomorrow you begin again.',
-  'Everyone stumbles. What matters is the next step.',
-  'You looked honestly. That is already a kind of restraint.',
+  'Speak to yourself as you would to a good friend.',
+  'Every day is a new beginning.',
+  'You looked honestly. That is real care.',
 ]
 
 export function defaultPrecepts() {
@@ -56,7 +56,7 @@ export function normalisePrecepts(raw) {
   return any ? out : null
 }
 
-/** Toggle a precept: kept → slipped (note optional), slipped → kept (note dropped). */
+/** Toggle a precept: kept → to return to (note optional), and back (note dropped). */
 export function togglePrecept(precepts, key) {
   const base = normalisePrecepts(precepts) || defaultPrecepts()
   const cur = base[key]
@@ -69,7 +69,7 @@ export function setPreceptNote(precepts, key, note) {
   return { ...base, [key]: text ? { kept: false, note: text } : { kept: false } }
 }
 
-/** Deterministic line for a night: same day and slip give the same words. */
+/** Deterministic line for a night: same day and training give the same words. */
 export function compassionLine(dayOfYear, key = '') {
   const offset = Math.max(0, PRECEPT_KEYS.indexOf(key))
   return COMPASSION_LINES[(Math.abs(dayOfYear) + offset) % COMPASSION_LINES.length]

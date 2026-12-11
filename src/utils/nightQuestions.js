@@ -14,7 +14,7 @@ export const MOOD_QUESTIONS = {
     'What is one small kindness you could give yourself right now?',
   ],
   unsettled: [
-    'What is one thing you cannot control tonight, and can let rest?',
+    'What is one thing beyond your control tonight that you can let rest?',
     'What would help you feel steadier tomorrow morning?',
     'What is one thing that is okay right now?',
   ],
@@ -30,7 +30,7 @@ export const MOOD_QUESTIONS = {
   ],
   grateful: [
     'Who or what are you grateful for tonight, and what did they do?',
-    'What went right that you did not plan?',
+    'What went right that surprised you?',
     'What would you like to remember about today?',
   ],
 }

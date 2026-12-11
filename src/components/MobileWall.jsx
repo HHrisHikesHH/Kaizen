@@ -10,7 +10,7 @@ export function MobileWall({ onContinue }) {
       <h1 className="mobile-wall__title">Kaizen</h1>
       <p className="mobile-wall__body">
         This practice is meant for stillness.
-        A small screen and a hurried moment are not the right conditions.
+        The right conditions are a larger screen and an unhurried moment.
         <br /><br />
         Return on your computer, at night, when you have time to sit with yourself.
         <br /><br />

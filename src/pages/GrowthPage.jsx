@@ -174,7 +174,7 @@ export function GrowthPage() {
           <h1 className="growth__title">Your becoming.</h1>
           <p className="growth__subtitle">
             Everything you have observed about yourself, gathered here.
-            Not to be judged. To be witnessed.
+            Here to be witnessed, with kindness.
           </p>
         </header>
 
@@ -186,7 +186,7 @@ export function GrowthPage() {
             <br />
             What is planted in darkness
             <br />
-            does not show itself immediately.
+            shows itself in its own time.
           </p>
         ) : (
           <>
@@ -483,7 +483,7 @@ function AwarenessArcSection({ arcData, onTooltip }) {
     return (
       <section className="awareness-arc-section">
         <h2 className="awareness-arc__heading">The arc of your words</h2>
-        <p className="awareness-arc__sub">Journal depth over time. Not quantity — presence.</p>
+        <p className="awareness-arc__sub">Journal depth over time. Presence over quantity.</p>
         <p className="awareness-arc__placeholder">
           The arc will reveal itself in time.
           <br />Write honestly each night.
@@ -545,7 +545,7 @@ function AwarenessArcSection({ arcData, onTooltip }) {
   return (
     <section className="awareness-arc-section">
       <h2 className="awareness-arc__heading">The arc of your words</h2>
-      <p className="awareness-arc__sub">Journal depth over time. Not quantity — presence.</p>
+      <p className="awareness-arc__sub">Journal depth over time. Presence over quantity.</p>
       <div
         className="awareness-arc__chart"
         ref={svgRef}

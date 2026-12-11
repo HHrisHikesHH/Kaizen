@@ -44,7 +44,7 @@ function Guide({ open }) {
     <ol className="sunday-guide__steps">
       <li>Mark which of each day’s one thing you did, and hide any names.</li>
       <li>Tap <b>Copy for your AI</b>. Open a <b>new chat</b> with Claude or another AI and paste.</li>
-      <li>The AI replies with one block of text starting with <code>{'{'}</code>. Copy all of it. Don’t chat.</li>
+      <li>The AI replies with one block of text starting with <code>{'{'}</code>. Copy all of it and bring it back here.</li>
       <li>Come back here, paste it, and see your week.</li>
     </ol>
   )
@@ -231,13 +231,13 @@ export function SundayPage() {
 
         {stats.nightsLogged === 0 && step !== 'findings' ? (
           <section>
-            <h1 className="sunday-page__title">No nights logged this week.</h1>
-            <p className="sunday-page__intro">There is nothing to send. One missed week barely matters. Start again tonight.</p>
+            <h1 className="sunday-page__title">A fresh week.</h1>
+            <p className="sunday-page__intro">Log a night and your week will be ready to review. Every week is a new beginning, so start tonight.</p>
           </section>
         ) : step === 'review' ? (
           <section aria-labelledby="sunday-review">
             <h1 id="sunday-review" className="sunday-page__title">Your week, before it leaves</h1>
-            <p className="sunday-page__intro">{stats.nightsLogged} of 6 nights logged. Nothing is sent anywhere until you copy it.</p>
+            <p className="sunday-page__intro">{stats.nightsLogged} of 6 nights logged. Your week stays on this device until you copy it.</p>
 
             {stats.oneThings.length > 0 && (
               <div className="sunday-block">
@@ -249,7 +249,7 @@ export function SundayPage() {
                         <span className="sunday-things__day">{t.forDay}</span> {t.thing}
                       </div>
                       <div className="sunday-chips" role="group" aria-label={`${t.forDay}: ${t.thing}`}>
-                        {[['Done', true], ['Not done', false]].map(([label, val]) => (
+                        {[['Done', true], ['Still open', false]].map(([label, val]) => (
                           <button
                             key={label}
                             type="button"
@@ -270,9 +270,9 @@ export function SundayPage() {
               <p className="sunday-block__body">
                 {hiddenTotal > 0
                   ? `Hidden now: ${Object.entries(exported.hidden).filter(([, n]) => n).map(([k, n]) => `${n} ${HIDDEN_LABELS[k]}`).join(', ')}.`
-                  : 'Emails, links, handles and long numbers are hidden automatically. None found yet.'}
-                {autoNames.length > 0 && ' Names you wrote in “With whom?”, “Who did you help?” and precept notes are hidden everywhere.'}
-                {' '}Other names can’t all be caught automatically; tap any below, or type them, to hide them.
+                  : 'Emails, links, handles and long numbers are hidden automatically. Add more below.'}
+                {autoNames.length > 0 && ' Names you wrote in “With whom?”, “Who did you help?” and training notes are hidden everywhere.'}
+                {' '}Add any other names by tapping them below, or type them, to hide them too.
               </p>
               {possibleNames.length > 0 && (
                 <div className="sunday-chips" role="group" aria-label="Possible names">
@@ -299,7 +299,7 @@ export function SundayPage() {
               {hideWords.length > 0 && (
                 <div className="sunday-chips" role="group" aria-label="Words being hidden">
                   {hideWords.map((w) => (
-                    <button key={w} type="button" className="sunday-chip sunday-chip--on" aria-label={`Stop hiding ${w}`}
+                    <button key={w} type="button" className="sunday-chip sunday-chip--on" aria-label={`Show ${w} again`}
                       onClick={() => setWords(hideWords.filter((x) => x !== w))}>
                       {w} ×
                     </button>
@@ -322,7 +322,7 @@ export function SundayPage() {
           <section aria-labelledby="sunday-paste">
             <h1 id="sunday-paste" className="sunday-page__title">Paste the reply</h1>
             <p className="sunday-page__intro">
-              {copied ? 'Copied. ' : ''}Paste it into a new chat with your AI. Copy its whole reply and paste it here. No need to talk with it.
+              {copied ? 'Copied. ' : ''}Paste it into a new chat with your AI. Copy its whole reply and paste it here. One paste is all it needs.
             </p>
             <textarea
               className="sunday-page__paste"
@@ -374,7 +374,7 @@ export function SundayPage() {
               )}
               {doc.gaps.length > 0 && (
                 <div className="sunday-block">
-                  <h2 className="sunday-block__title">What was missed</h2>
+                  <h2 className="sunday-block__title">What is still open</h2>
                   <ul className="sunday-list">{doc.gaps.map((g, i) => <li key={i}>{g}</li>)}</ul>
                 </div>
               )}

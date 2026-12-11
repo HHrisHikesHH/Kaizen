@@ -27,7 +27,7 @@ export function BrowserWall() {
       </div>
       <h1 className="browser-wall__title">This browser can&apos;t keep your memory yet</h1>
       <p className="browser-wall__body">
-        Kaizen keeps everything on your device, with no account and no server.
+        Kaizen keeps everything on your device, private and local.
         To do that it needs a browser feature this one doesn&apos;t have.
         <br /><br />
         Open this page in Chrome or Edge (on a phone or a computer) to begin.

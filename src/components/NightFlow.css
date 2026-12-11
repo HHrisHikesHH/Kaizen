@@ -226,8 +226,8 @@
   padding: 0.45rem 0.9rem;
   font-size: 1rem;
 }
-/* A slip is marked plainly: dashed and quiet, never red. */
-.night-flow__chip--slip {
+/* A training to return to is marked plainly: dashed and quiet, never red. */
+.night-flow__chip--noted {
   border-style: dashed;
   border-color: var(--color-parchment);
   color: var(--color-light);

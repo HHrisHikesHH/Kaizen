@@ -60,7 +60,7 @@ export function MoodChart({ moods }) {
           ))}
         </tbody>
       </table>
-      {!moods.some((m) => m.logged) && <p className="week-chart__note">No nights logged this week.</p>}
+      {!moods.some((m) => m.logged) && <p className="week-chart__note">Nights you log will appear here.</p>}
     </figure>
   )
 }
@@ -117,14 +117,14 @@ export function OneThingChart({ oneThings, done, answered }) {
   )
 }
 
-/** Precepts: one row per precept. Filled = kept, dashed ring = slipped, faint = not recorded. No red. */
+/** Precepts: one row per precept. Filled = kept, dashed ring = to return to, faint = not recorded. No red. */
 export function PreceptChart({ nights, counts }) {
   if (!counts.precepts.recorded) return null
   const moods = nights.map((n) => ({ logged: n.logged }))
   return (
     <figure className="week-chart">
       <figcaption className="week-chart__title">
-        Precepts: {counts.precepts.kept} kept, {counts.precepts.slipped} slipped
+        Trainings: {counts.precepts.kept} kept, {counts.precepts.toReturnTo} to return to
         <span className="week-chart__sub"> · {counts.precepts.recorded} {counts.precepts.recorded === 1 ? 'night' : 'nights'} recorded</span>
       </figcaption>
       <table className="week-chart__grid">
@@ -140,10 +140,10 @@ export function PreceptChart({ nights, counts }) {
                 return (
                   <td key={n.day}>
                     <span
-                      className={`week-chart__dot ${kept ? 'week-chart__dot--on' : 'week-chart__dot--slip'}`}
+                      className={`week-chart__dot ${kept ? 'week-chart__dot--on' : 'week-chart__dot--noted'}`}
                       role="img"
-                      title={`${label}, ${n.day}: ${kept ? 'kept' : 'slipped'}`}
-                      aria-label={`${label}, ${n.day}: ${kept ? 'kept' : 'slipped'}`}
+                      title={`${label}, ${n.day}: ${kept ? 'kept' : 'to return to'}`}
+                      aria-label={`${label}, ${n.day}: ${kept ? 'kept' : 'to return to'}`}
                     />
                   </td>
                 )

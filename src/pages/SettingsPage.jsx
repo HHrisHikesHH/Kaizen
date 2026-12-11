@@ -150,7 +150,7 @@ export function SettingsPage() {
             <p>
               {lastBackup
                 ? `Last backup: ${new Date(lastBackup).toLocaleDateString()}.`
-                : 'No backup yet.'}
+                : 'Back up whenever you like.'}
             </p>
           </div>
         )}
@@ -197,7 +197,7 @@ export function SettingsPage() {
             <li>On a phone, or when asked where to keep your memory, choose &quot;Restore a backup ZIP&quot; and pick the file. On Chrome with a folder, extract the ZIP and choose that folder instead.</li>
             <li>Your entire practice will be exactly as you left it</li>
           </ol>
-          <p>Your data has never left your devices. There is no account. There is no server. There are only your files.</p>
+          <p>Your data stays on your devices. Everything lives in your own files.</p>
         </div>
       </section>
 
@@ -205,15 +205,15 @@ export function SettingsPage() {
         <h2 className="settings-page__section-head">About Kaizen</h2>
         <div className="settings-page__prose settings-page__prose--about">
           <p>Kaizen is a daily ritual of honest self-observation — named after the Japanese philosophy of continuous improvement, rooted in the contemplative traditions of those who sat with themselves long enough to understand what they found.</p>
-          <p>It asks for one honest hour each night. Nothing more. Nothing less.</p>
-          <p>The data it gathers is not its purpose. The practice is its purpose. The data is simply what practice leaves behind — like the ash that remains after a fire has burned well.</p>
+          <p>It asks for one honest hour each night. That is all.</p>
+          <p>The practice is its purpose. The data is simply what practice leaves behind — like the ash that remains after a fire has burned well.</p>
         </div>
         <p className="settings-page__version">Kaizen · v1.0</p>
       </section>
 
       <section className="settings-page__section">
         <h2 className="settings-page__section-head settings-page__section-head--small">Your name (optional)</h2>
-        <p className="settings-page__name-hint">If set, your Sunday context will open with it. It is never used elsewhere.</p>
+        <p className="settings-page__name-hint">If set, your Sunday context will open with it. It stays in that one place.</p>
         <input
           type="text"
           className="settings-page__input"
@@ -228,9 +228,9 @@ export function SettingsPage() {
         <div className="settings-page__overlay" role="dialog" aria-modal="true">
           <div className="settings-page__modal">
             <p className="settings-page__modal-text">
-              This folder does not appear to contain an existing Kaizen memory.
+              This folder is new to Kaizen.
               Connecting will begin a new practice here.
-              Your previous memory is not affected.
+              Your previous memory stays safe.
               Continue?
             </p>
             <div className="settings-page__modal-actions">

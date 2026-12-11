@@ -98,7 +98,7 @@ export function findPossibleNames(texts, alreadyHidden = []) {
 
 /**
  * Names the person has already told us about in fields that never leave the
- * device ("With whom?", "Who did you help?", precept notes). Every
+ * device ("With whom?", "Who did you help?", training notes). Every
  * capitalised word in `nameFields` counts (they are about people); in
  * `otherTexts` only capitalised words after the first of a sentence count.
  * These are hidden automatically in the export, wherever they appear.

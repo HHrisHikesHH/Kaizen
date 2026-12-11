@@ -107,7 +107,7 @@ export function NightFlow({
 
   // Precepts: shown as kept until tapped; recorded once tend is passed.
   const precepts = normalisePrecepts(entry.precepts) || defaultPrecepts()
-  const slipped = PRECEPTS.filter(({ key }) => !precepts[key].kept)
+  const toReturn = PRECEPTS.filter(({ key }) => !precepts[key].kept)
   const habit = (key) => entry.habits?.[key] ?? { logged: false }
   const people = normalisePeople(entry.people)
   const setPeople = (patch) => updateEntry({ people: { ...people, ...patch } })
@@ -267,18 +267,18 @@ export function NightFlow({
             )}
             <section className="night-flow__precepts" aria-labelledby="precepts-title">
               <p id="precepts-title" className="night-flow__subhead">
-                Five precepts. All kept, unless you tap one.
+                Five trainings. Tap any you’d like to return to tomorrow.
               </p>
-              <div className="night-flow__chips night-flow__chips--small" role="group" aria-label="Precepts">
+              <div className="night-flow__chips night-flow__chips--small" role="group" aria-label="Trainings">
                 {PRECEPTS.map(({ key, label, full }) => {
-                  const slip = !precepts[key].kept
+                  const marked = !precepts[key].kept
                   return (
                     <button
                       key={key}
                       type="button"
-                      className={`night-flow__chip night-flow__chip--small ${slip ? 'night-flow__chip--slip' : ''}`}
-                      aria-pressed={slip}
-                      aria-label={`${full}: ${slip ? 'slipped' : 'kept'}`}
+                      className={`night-flow__chip night-flow__chip--small ${marked ? 'night-flow__chip--noted' : ''}`}
+                      aria-pressed={marked}
+                      aria-label={`${full}: ${marked ? 'to return to' : 'kept'}`}
                       onClick={() => updateEntry({ precepts: togglePrecept(entry.precepts, key) })}
                     >
                       {label}
@@ -286,7 +286,7 @@ export function NightFlow({
                   )
                 })}
               </div>
-              {slipped.map(({ key, label }) => (
+              {toReturn.map(({ key, label }) => (
                 <AutoTextarea
                   key={key}
                   label={`${label}: what happened, in your own words (optional)`}
@@ -295,8 +295,8 @@ export function NightFlow({
                   onChange={(t) => updateEntry({ precepts: setPreceptNote(entry.precepts, key, t) })}
                 />
               ))}
-              {slipped.length > 0 && (
-                <p className="night-flow__compassion">{compassionLine(dayOfYear, slipped[0].key)}</p>
+              {toReturn.length > 0 && (
+                <p className="night-flow__compassion">{compassionLine(dayOfYear, toReturn[0].key)}</p>
               )}
             </section>
             <button type="button" className="night-flow__primary" onClick={leaveTend}>

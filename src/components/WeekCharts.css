@@ -31,9 +31,10 @@
 .week-chart__grid th[scope='row'] {
   text-align: left;
   color: var(--color-parchment);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Wrap, so longer labels such as "Respectful relationships" are read in full. */
+  line-height: 1.25;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
 }
 
 .week-chart__grid td {
@@ -116,8 +117,8 @@
 }
 
 .week-chart__sub { font-family: var(--font-body); font-size: 0.95rem; color: var(--color-muted); }
-/* A slip: dashed ring, same ink as everything else. Never red. */
-.week-chart__dot--slip { border-style: dashed; border-color: var(--color-parchment); background: transparent; }
+/* To return to: dashed ring, same ink as everything else. Never red. */
+.week-chart__dot--noted { border-style: dashed; border-color: var(--color-parchment); background: transparent; }
 .week-chart__notes { margin-top: 0.75rem; }
 .week-chart__notes-title { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 0.35rem; }
 .week-chart__notes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; color: var(--color-parchment); }
