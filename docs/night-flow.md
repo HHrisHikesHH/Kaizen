@@ -15,8 +15,8 @@ The nightly ritual is 95% of what Kaizen does, so it is one thing per screen, fu
 - **Tend:** a `Strength` chip next to the habits. Tapping `Stillness` reveals *Minutes sat*; tapping `Reading` reveals *Section read*. *Bedtime tonight* is a time picker. All optional.
 - **Three good things:** below them, *Who did you help today?* (one line) and *Time with someone, phone away?* (Yes / No, tap again to clear; Yes reveals an optional *With whom?*). Not shown on "let today pass" nights.
 
-## Precepts (in Tend)
-Under the habits, the five precepts (abstain from killing, stealing, sexual misconduct, false speech, intoxicants) show as kept. Tapping one marks a slip, opens an optional plain-text note, and shows one line from a small hand-written self-compassion bank (`src/utils/precepts.js`). Tap again to undo. Slips are dashed outlines, never red; no counts on night screens. Nothing slipped = one tap on `Next`.
+## Trainings (in Tend)
+Under the habits, the five trainings (protecting life, generosity, respectful relationships, truthful speech, clear mind) show as kept. Tapping one marks it "to return to", opens an optional plain-text note, and shows one line from a small hand-written self-compassion bank (`src/utils/precepts.js`). Tap again to undo. Marked trainings are dashed outlines, never red; no counts on night screens. Nothing marked = one tap on `Next`.
 
 ## Let today pass (bad-night path)
 A quiet "Let today pass" link sits under the moods. It runs **settle → mood → one good thing → rest**, about a minute. The day is saved as complete (`sessionComplete: true`) with `minimal: true`, so Home, Plan, Growth and Sunday count it as a full day. "Full night instead" switches back. There is no copy about what was skipped.
@@ -33,7 +33,7 @@ Every field below is optional. Absent means *not recorded*, and old entries with
 | Field | Type | Set by |
 |---|---|---|
 | `minimal` | boolean | "Let today pass" (true) or "Full night instead" (false) |
-| `precepts.<key>` | `{ kept: boolean, note?: string ≤500 }` for `killing, stealing, sexual, speech, intoxicants` | Passing Tend (all kept unless tapped) |
+| `precepts.<key>` | `{ kept: boolean, note?: string ≤500 }` for `life, giving, relationships, speech, clarity` | Passing Tend (all kept unless tapped) |
 | `habits.meditation.minutes` | whole minutes 0–600 (existing field) | *Minutes sat* |
 | `habits.reading.section` | string ≤120 | *Section read* |
 | `strength` | boolean | `Strength` chip (counted only when `true`) |
@@ -44,7 +44,7 @@ Every field below is optional. Absent means *not recorded*, and old entries with
 | `threeGood` | string[3] | Three good things (`[0]` on minimal nights) |
 | `tomorrow` | `{ thing, ifCue, thenAction }` | Tomorrow |
 
-New fields: `minimal: boolean` (true for a "let today pass" night; its one good thing is `threeGood[0]`), `precepts: { killing, stealing, sexual, speech, intoxicants: { kept: boolean, note?: string } }` (written when Tend is passed; absent means not recorded, e.g. older entries and "let today pass" nights), `threeGood: string[3]`, `tomorrow: { thing, ifCue, thenAction }`. The reflection answer still lives in `journal.entry` with the chosen question in `journal.prompt`, so weekly summaries and AI packages are unchanged. Older files gain the new fields with defaults on load.
+New fields: `minimal: boolean` (true for a "let today pass" night; its one good thing is `threeGood[0]`), `precepts: { life, giving, relationships, speech, clarity: { kept: boolean, note?: string } }` (written when Tend is passed; absent means not recorded, e.g. older entries and "let today pass" nights), `threeGood: string[3]`, `tomorrow: { thing, ifCue, thenAction }`. The reflection answer still lives in `journal.entry` with the chosen question in `journal.prompt`, so weekly summaries and AI packages are unchanged. Older files gain the new fields with defaults on load.
 
 ## Not in the night flow any more
 Habit notes, pages and minutes; the closing word; the last-week reflection card; week dots. Components are still in the repo.

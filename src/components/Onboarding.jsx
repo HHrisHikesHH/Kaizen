@@ -70,7 +70,7 @@ export function Onboarding({ onComplete, setFolderHandle }) {
       setStep(3)
     } catch (err) {
       console.error(err)
-      setConnectError(err?.message || 'That backup could not be restored. Nothing was changed.')
+      setConnectError(err?.message || 'That backup could not be restored. Your files are as you left them.')
     } finally {
       setPicking(false)
     }
@@ -106,7 +106,7 @@ export function Onboarding({ onComplete, setFolderHandle }) {
             <h1 className="onboarding__heading">Where shall we keep your memory?</h1>
             <p className="onboarding__body">
               Kaizen stores everything locally on your device.
-              No cloud. No servers. No one else.
+              Private, local, and yours alone.
               <br /><br />
               Choose a folder where your journal, reflections, and growth
               will live. Guard it. Back it up. It will become something precious.
@@ -127,7 +127,7 @@ export function Onboarding({ onComplete, setFolderHandle }) {
           <>
             <h1 className="onboarding__heading">Where shall we keep your memory?</h1>
             <p className="onboarding__body">
-              Kaizen keeps everything on this device. No cloud. No servers. No one else.
+              Kaizen keeps everything on this device. Private, local, and yours alone.
               <br /><br />
               Here it will live inside this browser. You won&apos;t see the files, and
               clearing this site&apos;s data will erase them. So download a backup now and

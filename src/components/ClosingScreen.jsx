@@ -37,7 +37,7 @@ export function ClosingScreen({ variant = 'default' }) {
           <p>A few minutes: check what you did,</p>
           <p>hand the week to an AI once,</p>
           <p>and see it laid out in charts.</p>
-          <p>Nothing to do tonight but rest.</p>
+          <p>Tonight, rest is enough.</p>
         </div>
       ) : isSundayClose ? (
         <div className="closing-screen__sunday">

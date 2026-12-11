@@ -99,13 +99,13 @@ export function PlanPage() {
               </button>
             </nav>
           </div>
-          <p className="plan-page__subtitle">Not a to-do list. A compass.</p>
+          <p className="plan-page__subtitle">A compass for the week.</p>
           <p className="plan-page__week-label">
             Week {viewWeek} · {plan?.dateRange ?? dateRange}
           </p>
           {isViewingPastWeek && totalCount != null && (
             <p className="plan-page__past-label">
-              Week {viewWeek} — {totalCount === 0 ? 'no intentions' : `${completedCount ?? 0} of ${totalCount} intentions met`}
+              Week {viewWeek} — {totalCount === 0 ? 'no intentions yet' : `${completedCount ?? 0} of ${totalCount} intentions met`}
             </p>
           )}
         </header>

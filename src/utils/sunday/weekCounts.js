@@ -1,7 +1,7 @@
 /**
  * Sunday's weekly counts, computed on the device from the nights collected
  * by weekExport.collectWeek. Counts are shown neutrally: no scores, no
- * percentages, no targets. Free text (precept notes, who was helped) is
+ * percentages, no targets. Free text (training notes, who was helped) is
  * shown back to the person as text and never leaves the device.
  */
 
@@ -18,7 +18,7 @@ export const HEAVY_LINE =
 export function weekCounts(collected) {
   const nights = collected.nights.filter((n) => n.logged)
 
-  const byKey = Object.fromEntries(PRECEPTS.map(({ key }) => [key, { kept: 0, slipped: 0 }]))
+  const byKey = Object.fromEntries(PRECEPTS.map(({ key }) => [key, { kept: 0, toReturnTo: 0 }]))
   const notes = []
   let recorded = 0
   nights.forEach((n) => {
@@ -28,19 +28,19 @@ export function weekCounts(collected) {
     PRECEPTS.forEach(({ key, label }) => {
       if (p[key].kept) byKey[key].kept += 1
       else {
-        byKey[key].slipped += 1
+        byKey[key].toReturnTo += 1
         if (p[key].note?.trim()) notes.push({ day: n.day, label, note: p[key].note.trim() })
       }
     })
   })
   const kept = Object.values(byKey).reduce((a, v) => a + v.kept, 0)
-  const slipped = Object.values(byKey).reduce((a, v) => a + v.slipped, 0)
+  const toReturnTo = Object.values(byKey).reduce((a, v) => a + v.toReturnTo, 0)
 
   const bedtimes = nights.map((n) => bedtimeToMinutesAfterNoon(n.bedtime)).filter((m) => m != null)
   const avg = bedtimes.length ? bedtimes.reduce((a, b) => a + b, 0) / bedtimes.length : null
 
   return {
-    precepts: { recorded, kept, slipped, byKey, notes },
+    precepts: { recorded, kept, toReturnTo, byKey, notes },
     minutesSat: nights.reduce((a, n) => a + (n.minutesSat || 0), 0),
     sections: nights.filter((n) => n.section).map((n) => ({ day: n.day, text: n.section })),
     helped: nights.filter((n) => n.helped).map((n) => ({ day: n.day, text: n.helped })),

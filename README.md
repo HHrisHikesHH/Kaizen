@@ -6,7 +6,7 @@
 
 <p align="center">
   <em>See your days clearly. Understand what shapes them.<br>
-  Choose your next small step deliberately, without shame.</em>
+  Choose your next small step deliberately and kindly.</em>
 </p>
 
 <p align="center">
@@ -16,9 +16,9 @@
 
 ---
 
-Kaizen is a quiet nightly ritual. You light a diya, close the day at whatever depth fits, and once a week you look back at what happened. There are no streaks, scores or notifications. Nothing is sent to a server.
+Kaizen is a quiet nightly ritual. You light a diya, close the day at whatever depth fits, and once a week you look back at what happened. There are no streaks, scores or notifications. Everything stays on this device.
 
-The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaizen works the same way: you don't fight your habits, you watch them honestly, and over time they lose their hold.
+The diya burns steadily, and the dark recedes. Kaizen works the same way: you watch your habits honestly, and over time they loosen their hold.
 
 ## What Kaizen is, and isn't
 
@@ -38,7 +38,7 @@ The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaiz
 
 | When | Where | What you do |
 |---|---|---|
-| **Every night**, about 6 min | **Home** | Light the diya. Pick a mood, tap what you tended to and any precept slips, three good things, one question, tomorrow's one thing. Then **Rest now**. On a hard night, **Let today pass**: a mood and one good thing, about a minute, and the day still counts. |
+| **Every night**, about 6 min | **Home** | Light the diya. Pick a mood, tap what you tended to and any of the five trainings you would like to return to, three good things, one question, tomorrow's one thing. Then **Rest now**. On a hard night, **Let today pass**: a mood and one good thing, about a minute, and the day still counts. |
 | **Each week** | **Plan** | Set a few intentions for each day. They appear on Home as a compass, not a to-do list. |
 | **Sunday** | **Sunday** | See your week as counts and charts. Optionally copy a redacted week to an AI once; it returns one structured document (no chat), which you paste back and see as findings. |
 | **Each season** | **Growth** | Monthly, quarterly, half-year and yearly reviews, each built on the ones before it. |
@@ -46,11 +46,11 @@ The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaiz
 ## Getting the most from it
 
 - **Closing is the practice.** A close with nothing filled in is a complete, valid day. Writing, moods and habits are optional depth.
-- **Log what you did, not what you hoped.** An unlogged habit means *unknown*, not failure.
-- **Don't skip Sundays if you want the long view.** The Sunday page opens on Sundays. A month's review unlocks after **four completed Sunday sessions** in that month, and the seasonal reviews build on the monthly ones.
-- **Read the Sunday text before you copy it.** Emails, links, handles and long numbers are hidden automatically; tap suggested names to hide them. Precept notes and who you were with never leave the device. "See exactly what will be copied" shows every word.
+- **Log what you did, not what you hoped.** An unlogged habit simply means *unknown*.
+- **Keep Sundays if you want the long view.** The Sunday page opens on Sundays. A month's review unlocks after **four completed Sunday sessions** in that month, and the seasonal reviews build on the monthly ones.
+- **Read the Sunday text before you copy it.** Emails, links, handles and long numbers are hidden automatically; tap suggested names to hide them. Training notes and who you were with stay on the device. "See exactly what will be copied" shows every word.
 - **Back up.** *Settings → Download backup* gives you a ZIP of everything. Your folder is the only copy.
-- **Come back without guilt.** There's no backlog to catch up on. Open the app and close tonight.
+- **Come back any time.** Every night starts fresh. Open the app and close tonight.
 
 ## Your data stays yours
 

@@ -99,7 +99,7 @@ export function HabitsPage() {
 
         {recent.length === 0 ? (
           <p className="habits-page__empty">
-            No habit data yet. Complete days on Home and they will appear here.
+            Complete days on Home and your habits will appear here.
           </p>
         ) : (
           <section className="habit-retro">
@@ -157,7 +157,7 @@ export function HabitsPage() {
             <h2 className="habit-retro__journal-heading">Journal in retrospect</h2>
             {journalDays.length === 0 ? (
               <p className="habits-page__empty">
-                No journal entries in the last {RETRO_DAYS} days.
+                Journal entries from the last {RETRO_DAYS} days will appear here.
               </p>
             ) : (
               <ul className="journal-retro-list">

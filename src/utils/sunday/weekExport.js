@@ -126,8 +126,8 @@ export function buildExport(collected, { hideWords = [], oneThingDone = {} } = {
       if (n.ifThen) out.ifThen = clean(n.ifThen)
       if (typeof oneThingDone[n.day] === 'boolean') out.oneThingDone = oneThingDone[n.day]
     }
-    // Counts and flags only: precept notes, who was helped and who with never leave the device.
-    if (n.precepts) out.preceptsSlipped = Object.values(n.precepts).filter((p) => !p.kept).length
+    // Counts and flags only: training notes, who was helped and who with never leave the device.
+    if (n.precepts) out.preceptsToReturnTo = Object.values(n.precepts).filter((p) => !p.kept).length
     if (n.minutesSat) out.minutesSat = n.minutesSat
     if (n.section) out.readSomething = true
     if (n.strength) out.strength = true
@@ -178,7 +178,7 @@ export function buildPrompt(payload) {
     `- themes: up to ${MAX_THEMES} things that recur in "threeGood" and "reflection"; "days" lists where each appears (Mon to Sat).`,
     `- patterns: up to ${MAX_PATTERNS} links between mood, "tended", the one thing for the next day and intentions.`,
     `- gaps: up to ${MAX_GAPS} things intended but missed, stated neutrally.`,
-    '- Optional per-night fields: preceptsSlipped (0-5), minutesSat, readSomething, strength, bedtime (24h), helpedSomeone, phoneAwayTime. Missing means not recorded, not "no". Never grade or total them as a score.',
+    '- Optional per-night fields: preceptsToReturnTo (0-5, trainings the person chose to return to), minutesSat, readSomething, strength, bedtime (24h), helpedSomeone, phoneAwayTime. Missing means not recorded, not "no". Never grade or total them as a score.',
     `- questionIds: 1 to ${MAX_QUESTIONS} ids from the list below that fit next week best. Use ids only, never write new questions.`,
     '',
     'QUESTION LIST',

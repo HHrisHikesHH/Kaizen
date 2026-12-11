@@ -16,8 +16,8 @@ const rich = closed('2026-11-30', {
   bedtime: '23:30',
   people: { helped: 'Ravi with the tractor', phoneAway: true, with: 'Meera' },
   precepts: {
-    killing: { kept: true }, stealing: { kept: true }, sexual: { kept: true },
-    speech: { kept: false, note: 'Lied to Suresh about the bill' }, intoxicants: { kept: true },
+    life: { kept: true }, giving: { kept: true }, relationships: { kept: true },
+    speech: { kept: false, note: 'Lied to Suresh about the bill' }, clarity: { kept: true },
   },
 })
 const plain = closed('2026-12-01', { mood: 'heavy', bedtime: '00:30', precepts: undefined })
@@ -31,11 +31,11 @@ const collected = {
 describe('weekCounts', () => {
   it('counts neutrally, treating missing fields as not recorded', () => {
     const c = weekCounts(collected)
-    expect(c.precepts).toMatchObject({ recorded: 2, kept: 8, slipped: 2 })
-    expect(c.precepts.byKey.speech).toEqual({ kept: 0, slipped: 2 })
+    expect(c.precepts).toMatchObject({ recorded: 2, kept: 8, toReturnTo: 2 })
+    expect(c.precepts.byKey.speech).toEqual({ kept: 0, toReturnTo: 2 })
     expect(c.precepts.notes).toEqual([
-      { day: 'Mon', label: 'False speech', note: 'Lied to Suresh about the bill' },
-      { day: 'Fri', label: 'False speech', note: 'Lied to Suresh about the bill' },
+      { day: 'Mon', label: 'Truthful speech', note: 'Lied to Suresh about the bill' },
+      { day: 'Fri', label: 'Truthful speech', note: 'Lied to Suresh about the bill' },
     ])
     expect(c.minutesSat).toBe(40)
     expect(c.sections).toHaveLength(2)
@@ -59,10 +59,13 @@ describe('the export contains no names', () => {
     const prompt = buildPrompt(payload)
     for (const s of ['Ravi', 'Meera', 'Suresh', 'tractor', 'Lied', 'MN 61']) expect(prompt).not.toContain(s)
     expect(payload.nights[0]).toMatchObject({
-      preceptsSlipped: 1, minutesSat: 20, readSomething: true, strength: true, bedtime: '23:30', helpedSomeone: true, phoneAwayTime: true,
+      preceptsToReturnTo: 1, minutesSat: 20, readSomething: true, strength: true, bedtime: '23:30', helpedSomeone: true, phoneAwayTime: true,
     })
-    expect(payload.nights[1].preceptsSlipped).toBeUndefined()
+    expect(payload.nights[1].preceptsToReturnTo).toBeUndefined()
     expect(payload.nights[2]).not.toHaveProperty('helpedSomeone')
+    expect(payload.nights[0]).not.toHaveProperty('preceptsSlipped')
+    expect(prompt).toContain('preceptsToReturnTo')
+    expect(prompt).not.toMatch(/slip|kill|steal|intoxicant/i)
   })
 })
 
