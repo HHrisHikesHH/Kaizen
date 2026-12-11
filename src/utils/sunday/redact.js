@@ -95,3 +95,27 @@ export function findPossibleNames(texts, alreadyHidden = []) {
     .map(([word, count]) => ({ word, count }))
     .sort((a, b) => b.count - a.count || a.word.localeCompare(b.word))
 }
+
+/**
+ * Names the person has already told us about in fields that never leave the
+ * device ("With whom?", "Who did you help?", precept notes). Every
+ * capitalised word in `nameFields` counts (they are about people); in
+ * `otherTexts` only capitalised words after the first of a sentence count.
+ * These are hidden automatically in the export, wherever they appear.
+ */
+export function knownNames({ nameFields = [], otherTexts = [] } = {}) {
+  const out = new Set()
+  const add = (w) => {
+    const clean = w.replace(/['’]s$/u, '')
+    if (clean.length < 2 || !/^\p{Lu}/u.test(clean)) return
+    if (NOT_NAMES.has(clean.replace(/['’-]/gu, ''))) return
+    out.add(clean)
+  }
+  for (const t of nameFields) (String(t || '').match(/[\p{L}][\p{L}'’-]*/gu) || []).forEach(add)
+  for (const raw of otherTexts) {
+    for (const s of String(raw || '').split(/(?<=[.!?\n])\s+/u)) {
+      ;(s.match(/[\p{L}][\p{L}'’-]*/gu) || []).forEach((w, i) => { if (i > 0) add(w) })
+    }
+  }
+  return normaliseHideWords([...out])
+}

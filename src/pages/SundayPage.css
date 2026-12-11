@@ -323,3 +323,14 @@ details.sunday-guide summary { cursor: pointer; }
 .sunday-list li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
 
 .sunday-list__meta { color: var(--color-muted); }
+
+/* Heavy-week line: plain text, same inks as the page, no alarm colour. */
+.sunday-page__care {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--color-ash);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--color-parchment);
+}
+.sunday-page__care a { color: var(--color-light); }

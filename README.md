@@ -38,9 +38,9 @@ The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaiz
 
 | When | Where | What you do |
 |---|---|---|
-| **Every night**, 2–15 min | **Home** | Light the diya. Log the habits you did, pick a mood, write a closing word, journal if you want. Press **"The day is complete. Rest now."** The day then rests until tomorrow. |
+| **Every night**, about 6 min | **Home** | Light the diya. Pick a mood, tap what you tended to and any precept slips, three good things, one question, tomorrow's one thing. Then **Rest now**. On a hard night, **Let today pass**: a mood and one good thing, about a minute, and the day still counts. |
 | **Each week** | **Plan** | Set a few intentions for each day. They appear on Home as a compass, not a to-do list. |
-| **Sunday** | **Sunday** | Copy the week's package, reflect with an AI such as Claude, and paste its closing notes back. The reflection appears on Home during the week. |
+| **Sunday** | **Sunday** | See your week as counts and charts. Optionally copy a redacted week to an AI once; it returns one structured document (no chat), which you paste back and see as findings. |
 | **Each season** | **Growth** | Monthly, quarterly, half-year and yearly reviews, each built on the ones before it. |
 
 ## Getting the most from it
@@ -48,7 +48,7 @@ The diya does not fight the dark. It burns, steadily, and the dark recedes. Kaiz
 - **Closing is the practice.** A close with nothing filled in is a complete, valid day. Writing, moods and habits are optional depth.
 - **Log what you did, not what you hoped.** An unlogged habit means *unknown*, not failure.
 - **Don't skip Sundays if you want the long view.** The Sunday page opens on Sundays. A month's review unlocks after **four completed Sunday sessions** in that month, and the seasonal reviews build on the monthly ones.
-- **Read the package before you paste it.** It currently includes your full journal entries for the week and your name if you set one. Remove anything you'd rather not share. Choosing what to share is the next thing being built.
+- **Read the Sunday text before you copy it.** Emails, links, handles and long numbers are hidden automatically; tap suggested names to hide them. Precept notes and who you were with never leave the device. "See exactly what will be copied" shows every word.
 - **Back up.** *Settings → Download backup* gives you a ZIP of everything. Your folder is the only copy.
 - **Come back without guilt.** There's no backlog to catch up on. Open the app and close tonight.
 
@@ -77,7 +77,7 @@ Kaizen is being reshaped around one promise: help you see clearly and act delibe
 
 1. **Visible AI notes.** Everything an AI wrote about you, shown in the app.
 2. **Choose what to share.** A preview of each package, private days, and journals opted in one day at a time.
-3. **Daily depths and rest.** A quiet close, a quick close or a deep one, and a "let today pass" option.
+3. **Daily depths and rest.** A quiet close, a quick close or a deep one. ("Let today pass" is built.)
 4. **A self-led weekly review.** It works without AI, from Sunday through the following Saturday.
 5. **One small experiment a week.** An "if … then I will …" step, reviewed the next week without a grade.
 

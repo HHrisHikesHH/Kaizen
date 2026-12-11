@@ -3,13 +3,17 @@ import { createPortal } from 'react-dom'
 import { useMemory } from '../context/MemoryContext'
 import { useSundaySession } from '../hooks/useSundaySession'
 import { getISOWeek } from '../utils/dateHelpers'
-import { collectWeek, buildExport, buildPrompt, weekStats, weekTexts, weekId } from '../utils/sunday/weekExport'
+import { collectWeek, buildExport, buildPrompt, weekStats, weekTexts, weekId, weekKnownNames } from '../utils/sunday/weekExport'
 import { findPossibleNames, normaliseHideWords } from '../utils/sunday/redact'
 import { parseWeekDoc } from '../utils/sunday/weekDoc'
 import { getWeekDoc, saveWeekDoc, countWeekDocs } from '../utils/aiNotesManager'
 import { FlameIconOutline } from '../components/FlameIconOutline'
 import { ClosingScreen } from '../components/ClosingScreen'
-import { MoodChart, TendChart, OneThingChart } from '../components/WeekCharts'
+import {
+  MoodChart, TendChart, OneThingChart, PreceptChart, PracticeChart, MinutesChart, BedtimeChart, WordsList,
+} from '../components/WeekCharts'
+import { weekCounts, readRecentEntries, isHeavyWeek, HEAVY_LINE } from '../utils/sunday/weekCounts'
+import { getTodayKey } from '../utils/dateHelpers'
 import './SundayPage.css'
 
 const HIDE_WORDS_KEY = 'kaizen-hide-words'
@@ -33,7 +37,7 @@ function getDaysUntilSunday() {
   return day === 0 ? 0 : 7 - day
 }
 
-const HIDDEN_LABELS = { name: 'names or words you chose', email: 'emails', link: 'links', handle: 'handles', number: 'long numbers' }
+const HIDDEN_LABELS = { name: 'names', email: 'emails', link: 'links', handle: 'handles', number: 'long numbers' }
 
 function Guide({ open }) {
   const steps = (
@@ -81,6 +85,7 @@ export function SundayPage() {
   const [pasteError, setPasteError] = useState(null)
   const [warnings, setWarnings] = useState([])
   const [closing, setClosing] = useState(false)
+  const [heavyWeek, setHeavyWeek] = useState(false)
   const closeTimer = useRef(null)
   const promptRef = useRef(null)
 
@@ -98,13 +103,28 @@ export function SundayPage() {
     return () => { cancelled = true }
   }, [isSunday, folderHandle, year, weekNumber])
 
+  // Heavy-week line: Sunday only, never at night, never a score.
+  useEffect(() => {
+    if (!isSunday || !folderHandle) return
+    let cancelled = false
+    readRecentEntries(folderHandle, getTodayKey())
+      .then((entries) => { if (!cancelled) setHeavyWeek(isHeavyWeek(entries)) })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [isSunday, folderHandle])
+
   useEffect(() => () => clearTimeout(closeTimer.current), [])
 
   const oneThingDone = useMemo(() => state?.oneThingDone || {}, [state?.oneThingDone])
   const stats = useMemo(() => (week ? weekStats(week, oneThingDone) : null), [week, oneThingDone])
+  const counts = useMemo(() => (week ? weekCounts(week) : null), [week])
   const exported = useMemo(() => (week ? buildExport(week, { hideWords, oneThingDone }) : null), [week, hideWords, oneThingDone])
   const promptText = useMemo(() => (exported ? buildPrompt(exported.payload) : ''), [exported])
-  const possibleNames = useMemo(() => (week ? findPossibleNames(weekTexts(week), hideWords) : []), [week, hideWords])
+  const autoNames = useMemo(() => (week ? weekKnownNames(week) : []), [week])
+  const possibleNames = useMemo(
+    () => (week ? findPossibleNames(weekTexts(week), [...hideWords, ...autoNames]) : []),
+    [week, hideWords, autoNames]
+  )
 
   const setWords = useCallback((next) => {
     const clean = normaliseHideWords(next)
@@ -190,7 +210,7 @@ export function SundayPage() {
     )
   }
 
-  const step = doc ? 'findings' : state?.step === 'paste' ? 'paste' : 'review'
+  const step = doc || state?.step === 'local' ? 'findings' : state?.step === 'paste' ? 'paste' : 'review'
   const hiddenTotal = Object.values(exported.hidden).reduce((a, b) => a + b, 0)
   const guideOpen = docsBefore != null && docsBefore < GUIDE_SUNDAYS && step !== 'findings'
 
@@ -200,6 +220,12 @@ export function SundayPage() {
       <div className="sunday-page__glow" aria-hidden />
       <div className="sunday-page__content">
         <p className="sunday-page__kicker">Week {weekNumber} · Sunday</p>
+
+        {heavyWeek && (
+          <p className="sunday-page__care">
+            {HEAVY_LINE.split('14416')[0]}<a href="tel:14416">14416</a>{HEAVY_LINE.split('14416')[1]}
+          </p>
+        )}
 
         {step !== 'findings' && <Guide open={guideOpen} />}
 
@@ -245,7 +271,8 @@ export function SundayPage() {
                 {hiddenTotal > 0
                   ? `Hidden now: ${Object.entries(exported.hidden).filter(([, n]) => n).map(([k, n]) => `${n} ${HIDDEN_LABELS[k]}`).join(', ')}.`
                   : 'Emails, links, handles and long numbers are hidden automatically. None found yet.'}
-                {' '}Names can’t be caught automatically; tap any below to hide them.
+                {autoNames.length > 0 && ' Names you wrote in “With whom?”, “Who did you help?” and precept notes are hidden everywhere.'}
+                {' '}Other names can’t all be caught automatically; tap any below, or type them, to hide them.
               </p>
               {possibleNames.length > 0 && (
                 <div className="sunday-chips" role="group" aria-label="Possible names">
@@ -286,6 +313,9 @@ export function SundayPage() {
             </div>
 
             <button type="button" className="sunday-page__primary" onClick={handleCopy}>Copy for your AI →</button>
+            <button type="button" className="sunday-page__secondary" onClick={() => updateState({ step: 'local' })}>
+              See my week without the AI
+            </button>
             {copyFailed && <p className="sunday-page__warning" role="alert">Copy didn’t work here. The text is selected below; copy it by hand.</p>}
           </section>
         ) : step === 'paste' ? (
@@ -314,9 +344,16 @@ export function SundayPage() {
             {warnings.length > 0 && <p className="sunday-page__warning">{warnings.join(' ')}</p>}
 
             <MoodChart moods={stats.moods} />
+            <PreceptChart nights={week.nights} counts={counts} />
             <TendChart tend={stats.tend} moods={stats.moods} />
+            <PracticeChart nights={week.nights} />
+            <MinutesChart nights={week.nights} total={counts.minutesSat} />
+            <BedtimeChart nights={week.nights} bedtime={counts.bedtime} />
             <OneThingChart oneThings={stats.oneThings} done={stats.oneThingsDone} answered={stats.oneThingsAnswered} />
+            <WordsList title="Who you helped" items={counts.helped} />
+            <WordsList title="What you read" items={counts.sections} />
 
+            {doc && (
             <div className="sunday-ai">
               <p className="sunday-ai__source">From your AI’s document</p>
               {doc.themes.length > 0 && (
@@ -353,15 +390,22 @@ export function SundayPage() {
                 <p className="sunday-block__body">The AI found too little to say this week. The charts above are the whole picture.</p>
               )}
             </div>
+            )}
 
             <button type="button" className="sunday-page__primary" onClick={handleClose}>Close the week →</button>
-            <button
-              type="button"
-              className="sunday-page__secondary"
-              onClick={() => { setDoc(null); updateState({ step: 'paste' }) }}
-            >
-              Paste a different reply
-            </button>
+            {doc ? (
+              <button
+                type="button"
+                className="sunday-page__secondary"
+                onClick={() => { setDoc(null); updateState({ step: 'paste' }) }}
+              >
+                Paste a different reply
+              </button>
+            ) : (
+              <button type="button" className="sunday-page__secondary" onClick={() => updateState({ step: 'review' })}>
+                Hand the week to an AI after all
+              </button>
+            )}
           </section>
         )}
       </div>
