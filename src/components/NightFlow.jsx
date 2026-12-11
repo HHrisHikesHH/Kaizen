@@ -4,6 +4,9 @@ import { TodayIntentions } from './TodayIntentions'
 import { formatDateDisplay, getDayOfYear } from '../utils/dailyEntry'
 import { DAILY_QUOTES } from '../utils/quotes'
 import { questionForMood } from '../utils/nightQuestions'
+import {
+  PRECEPTS, defaultPrecepts, normalisePrecepts, togglePrecept, setPreceptNote, compassionLine,
+} from '../utils/precepts'
 import './NightFlow.css'
 
 export const MOOD_OPTIONS = ['at peace', 'grateful', 'unclear', 'unsettled', 'heavy']
@@ -100,6 +103,14 @@ export function NightFlow({
   const setTomorrow = (patch) => updateEntry({ tomorrow: { ...tomorrow, ...patch } })
 
   const good = Array.isArray(entry.threeGood) ? entry.threeGood : ['', '', '']
+
+  // Precepts: shown as kept until tapped; recorded once tend is passed.
+  const precepts = normalisePrecepts(entry.precepts) || defaultPrecepts()
+  const slipped = PRECEPTS.filter(({ key }) => !precepts[key].kept)
+  const leaveTend = () => {
+    if (!normalisePrecepts(entry.precepts)) updateEntry({ precepts: defaultPrecepts() })
+    next()
+  }
   const isCustomMood = entry.mood && !MOOD_OPTIONS.includes(entry.mood)
 
   return (
@@ -203,7 +214,41 @@ export function NightFlow({
                 <TodayIntentions intentions={todayIntentions} onToggle={onToggleIntention} />
               </div>
             )}
-            <button type="button" className="night-flow__primary" onClick={next}>
+            <section className="night-flow__precepts" aria-labelledby="precepts-title">
+              <p id="precepts-title" className="night-flow__subhead">
+                Five precepts. All kept, unless you tap one.
+              </p>
+              <div className="night-flow__chips night-flow__chips--small" role="group" aria-label="Precepts">
+                {PRECEPTS.map(({ key, label, full }) => {
+                  const slip = !precepts[key].kept
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`night-flow__chip night-flow__chip--small ${slip ? 'night-flow__chip--slip' : ''}`}
+                      aria-pressed={slip}
+                      aria-label={`${full}: ${slip ? 'slipped' : 'kept'}`}
+                      onClick={() => updateEntry({ precepts: togglePrecept(entry.precepts, key) })}
+                    >
+                      {label}
+                    </button>
+                  )
+                })}
+              </div>
+              {slipped.map(({ key, label }) => (
+                <AutoTextarea
+                  key={key}
+                  label={`${label}: what happened, in your own words (optional)`}
+                  placeholder={`${label}: in your own words, if you like`}
+                  value={precepts[key].note ?? ''}
+                  onChange={(t) => updateEntry({ precepts: setPreceptNote(entry.precepts, key, t) })}
+                />
+              ))}
+              {slipped.length > 0 && (
+                <p className="night-flow__compassion">{compassionLine(dayOfYear, slipped[0].key)}</p>
+              )}
+            </section>
+            <button type="button" className="night-flow__primary" onClick={leaveTend}>
               Next
             </button>
           </>
