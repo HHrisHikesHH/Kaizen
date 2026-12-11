@@ -11,13 +11,16 @@ The nightly ritual is 95% of what Kaizen does, so it is one thing per screen, fu
 | 4 | Reflect | One question chosen from tonight's mood (`src/utils/nightQuestions.js`). | Asks something that fits the state you are in. |
 | 5 | Tomorrow | One thing, plus optional "If ___, then I will ___". `Rest now` closes the day. | If-then plans have the strongest evidence of the lot. |
 
+## Let today pass (bad-night path)
+A quiet "Let today pass" link sits under the moods. It runs **settle → mood → one good thing → rest**, about a minute. The day is saved as complete (`sessionComplete: true`) with `minimal: true`, so Home, Plan, Growth and Sunday count it as a full day. "Full night instead" switches back. There is no copy about what was skipped.
+
 ## Question rules
 - Hand-written, deterministic, offline. Same mood and day give the same question.
 - Heavy, unsettled or unclear nights get "set it down" questions, never repeated "why".
 - Custom mood words fall back to the daily prompt rotation.
 
 ## Data (daily entry JSON)
-New fields: `threeGood: string[3]`, `tomorrow: { thing, ifCue, thenAction }`. The reflection answer still lives in `journal.entry` with the chosen question in `journal.prompt`, so weekly summaries and AI packages are unchanged. Older files gain the new fields with defaults on load.
+New fields: `minimal: boolean` (true for a "let today pass" night; its one good thing is `threeGood[0]`), `threeGood: string[3]`, `tomorrow: { thing, ifCue, thenAction }`. The reflection answer still lives in `journal.entry` with the chosen question in `journal.prompt`, so weekly summaries and AI packages are unchanged. Older files gain the new fields with defaults on load.
 
 ## Not in the night flow any more
 Habit notes, pages and minutes; the closing word; the last-week reflection card; week dots. Components are still in the repo.

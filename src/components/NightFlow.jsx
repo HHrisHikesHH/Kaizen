@@ -15,7 +15,9 @@ const TEND_HABITS = [
   { key: 'meditation', label: 'Stillness' },
 ]
 
-const STEPS = ['settle', 'mood', 'tend', 'good', 'reflect', 'tomorrow']
+const FULL_STEPS = ['settle', 'mood', 'tend', 'good', 'reflect', 'tomorrow']
+// "Let today pass": mood, one good thing, rest. Still a complete day.
+const PASS_STEPS = ['settle', 'mood', 'good']
 const MOOD_ADVANCE_MS = 350
 
 function AutoTextarea({ value, onChange, placeholder, minRows = 1, autoFocus = false, label }) {
@@ -57,13 +59,22 @@ export function NightFlow({
   extinguishing,
 }) {
   const [stepIndex, setStepIndex] = useState(0)
-  const step = STEPS[stepIndex]
+  const passing = !!entry.minimal
+  const STEPS = passing ? PASS_STEPS : FULL_STEPS
+  const step = STEPS[Math.min(stepIndex, STEPS.length - 1)]
   const advanceTimer = useRef(null)
 
   useEffect(() => () => clearTimeout(advanceTimer.current), [])
 
-  const next = useCallback(() => setStepIndex((i) => Math.min(i + 1, STEPS.length - 1)), [])
+  const lastIndex = STEPS.length - 1
+  const next = useCallback(() => setStepIndex((i) => Math.min(i + 1, lastIndex)), [lastIndex])
   const back = useCallback(() => setStepIndex((i) => Math.max(i - 1, 0)), [])
+
+  const letTodayPass = () => {
+    updateEntry({ minimal: true })
+    if (entry.mood) setStepIndex(2)
+  }
+  const fullNight = () => updateEntry({ minimal: false })
 
   const dayOfYear = getDayOfYear(entry.date)
   const quote = DAILY_QUOTES[dayOfYear % DAILY_QUOTES.length]
@@ -153,6 +164,18 @@ export function NightFlow({
                 Next
               </button>
             )}
+            {passing ? (
+              <p className="night-flow__pass-note">
+                Letting today pass: one word for tonight, one good thing, then rest.{' '}
+                <button type="button" className="night-flow__quiet" onClick={fullNight}>
+                  Full night instead
+                </button>
+              </p>
+            ) : (
+              <button type="button" className="night-flow__quiet night-flow__quiet--pass" onClick={letTodayPass}>
+                Let today pass
+              </button>
+            )}
           </>
         )}
 
@@ -186,7 +209,24 @@ export function NightFlow({
           </>
         )}
 
-        {step === 'good' && (
+        {step === 'good' && passing && (
+          <>
+            <h1 className="night-flow__title">One good thing</h1>
+            <p className="night-flow__hint">However small. Or leave it blank.</p>
+            <AutoTextarea
+              label="One good thing"
+              placeholder="1."
+              value={good[0] ?? ''}
+              onChange={(t) => setGood(0, t)}
+            />
+            <p className="night-flow__hint night-flow__hint--close">That is enough for today. The day is complete.</p>
+            <button type="button" className="night-flow__primary night-flow__primary--rest" onClick={onComplete}>
+              Rest now →
+            </button>
+          </>
+        )}
+
+        {step === 'good' && !passing && (
           <>
             <h1 className="night-flow__title">Three good things from today</h1>
             <p className="night-flow__hint">Small is fine. Leave blank what doesn&apos;t come.</p>
