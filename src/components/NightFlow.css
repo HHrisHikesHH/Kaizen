@@ -165,6 +165,39 @@
 
 .night-flow__intentions { margin-top: 0.5rem; }
 
+.night-flow__precepts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-stone);
+}
+.night-flow__subhead {
+  font-size: 1rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+.night-flow__chips--small { gap: 0.5rem; }
+.night-flow__chip--small {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  font-size: 1rem;
+}
+/* A slip is marked plainly: dashed and quiet, never red. */
+.night-flow__chip--slip {
+  border-style: dashed;
+  border-color: var(--color-parchment);
+  color: var(--color-light);
+}
+.night-flow__compassion {
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-parchment);
+  text-align: center;
+}
+
 /* Quiet text-style action: present, never pushy. */
 .night-flow__quiet {
   align-self: center;
