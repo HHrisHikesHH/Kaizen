@@ -11,6 +11,8 @@
   background: var(--color-void);
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow: hidden;
+  /* clip, not just hidden: the wide glow must never let focus scroll the screen sideways */
+  overflow: clip;
   transition: opacity 1.5s ease;
 }
 
@@ -164,6 +166,46 @@
 }
 
 .night-flow__intentions { margin-top: 0.5rem; }
+
+.night-flow__extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.night-flow__extra {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+}
+.night-flow__extra--wide { flex: 1 1 100%; }
+.night-flow__extra--center { justify-content: center; }
+.night-flow__extra input {
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--color-light);
+  background: var(--color-deep);
+  border: 1px solid var(--color-stone);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  outline: none;
+  color-scheme: dark;
+}
+.night-flow__extra input[type='number'] { width: 5.5rem; text-align: center; }
+.night-flow__extra--wide input { flex: 1; min-width: 0; }
+.night-flow__extra input:focus { border-color: var(--color-ember); }
+.night-flow__people {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-stone);
+}
+.night-flow__line { text-align: left; }
 
 .night-flow__precepts {
   display: flex;

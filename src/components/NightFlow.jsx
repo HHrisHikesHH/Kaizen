@@ -7,6 +7,7 @@ import { questionForMood } from '../utils/nightQuestions'
 import {
   PRECEPTS, defaultPrecepts, normalisePrecepts, togglePrecept, setPreceptNote, compassionLine,
 } from '../utils/precepts'
+import { parseMinutes, validBedtime, normalisePeople, LINE_MAX } from '../utils/entryFields'
 import './NightFlow.css'
 
 export const MOOD_OPTIONS = ['at peace', 'grateful', 'unclear', 'unsettled', 'heavy']
@@ -107,6 +108,10 @@ export function NightFlow({
   // Precepts: shown as kept until tapped; recorded once tend is passed.
   const precepts = normalisePrecepts(entry.precepts) || defaultPrecepts()
   const slipped = PRECEPTS.filter(({ key }) => !precepts[key].kept)
+  const habit = (key) => entry.habits?.[key] ?? { logged: false }
+  const people = normalisePeople(entry.people)
+  const setPeople = (patch) => updateEntry({ people: { ...people, ...patch } })
+
   const leaveTend = () => {
     if (!normalisePrecepts(entry.precepts)) updateEntry({ precepts: defaultPrecepts() })
     next()
@@ -195,7 +200,7 @@ export function NightFlow({
             <h1 className="night-flow__title">What did you tend to today?</h1>
             <div className="night-flow__chips" role="group" aria-label="Habits">
               {TEND_HABITS.map(({ key, label }) => {
-                const data = entry.habits?.[key] ?? { logged: false }
+                const data = habit(key)
                 return (
                   <button
                     key={key}
@@ -208,7 +213,53 @@ export function NightFlow({
                   </button>
                 )
               })}
+              <button
+                type="button"
+                className={`night-flow__chip ${entry.strength === true ? 'night-flow__chip--on' : ''}`}
+                aria-pressed={entry.strength === true}
+                onClick={() => updateEntry({ strength: entry.strength === true ? false : true })}
+              >
+                Strength
+              </button>
             </div>
+            {(habit('meditation').logged || habit('reading').logged) && (
+              <div className="night-flow__extras">
+                {habit('meditation').logged && (
+                  <label className="night-flow__extra">
+                    <span>Minutes sat</span>
+                    <input
+                      type="number"
+                      inputMode="numeric"
+                      min="0"
+                      max="600"
+                      placeholder="—"
+                      value={habit('meditation').minutes || ''}
+                      onChange={(e) => updateHabit('meditation', { ...habit('meditation'), minutes: parseMinutes(e.target.value) })}
+                    />
+                  </label>
+                )}
+                {habit('reading').logged && (
+                  <label className="night-flow__extra night-flow__extra--wide">
+                    <span>Section read</span>
+                    <input
+                      type="text"
+                      maxLength={LINE_MAX}
+                      placeholder="optional"
+                      value={habit('reading').section ?? ''}
+                      onChange={(e) => updateHabit('reading', { ...habit('reading'), section: e.target.value })}
+                    />
+                  </label>
+                )}
+              </div>
+            )}
+            <label className="night-flow__extra night-flow__extra--center">
+              <span>Bedtime tonight</span>
+              <input
+                type="time"
+                value={validBedtime(entry.bedtime)}
+                onChange={(e) => updateEntry({ bedtime: validBedtime(e.target.value) })}
+              />
+            </label>
             {todayIntentions.length > 0 && (
               <div className="night-flow__intentions">
                 <TodayIntentions intentions={todayIntentions} onToggle={onToggleIntention} />
@@ -284,6 +335,42 @@ export function NightFlow({
                 onChange={(t) => setGood(i, t)}
               />
             ))}
+            <section className="night-flow__people" aria-label="Other people">
+              <input
+                type="text"
+                className="night-flow__own-word night-flow__line"
+                maxLength={LINE_MAX}
+                placeholder="Who did you help today?"
+                aria-label="Who did you help today? (optional)"
+                value={people.helped}
+                onChange={(e) => setPeople({ helped: e.target.value })}
+              />
+              <p className="night-flow__subhead">Time with someone, phone away?</p>
+              <div className="night-flow__chips night-flow__chips--small" role="group" aria-label="Time with someone, phone away?">
+                {[['Yes', true], ['No', false]].map(([label, val]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    className={`night-flow__chip night-flow__chip--small ${people.phoneAway === val ? 'night-flow__chip--on' : ''}`}
+                    aria-pressed={people.phoneAway === val}
+                    onClick={() => setPeople({ phoneAway: people.phoneAway === val ? null : val })}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {people.phoneAway === true && (
+                <input
+                  type="text"
+                  className="night-flow__own-word night-flow__line"
+                  maxLength={LINE_MAX}
+                  placeholder="With whom? (optional)"
+                  aria-label="With whom? (optional)"
+                  value={people.with}
+                  onChange={(e) => setPeople({ with: e.target.value })}
+                />
+              )}
+            </section>
             <button type="button" className="night-flow__primary" onClick={next}>
               Next
             </button>
