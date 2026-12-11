@@ -80,7 +80,10 @@ export function TendChart({ tend, moods }) {
                 <th scope="row">{row.label} <span className="week-chart__count">{count}</span></th>
                 {row.days.map((on, i) => (
                   <td key={DAYS[i]}>
-                    <Dot on={on} label={`${row.label}, ${DAYS[i]}: ${on ? 'yes' : moods[i].logged ? 'no' : 'not logged'}`} />
+                    {moods[i].minimal && !on
+                      // A "let today pass" night didn't ask about tending: not a miss.
+                      ? <span className="week-chart__empty" role="img" title={`${DAYS[i]}: short night`} aria-label={`${row.label}, ${DAYS[i]}: short night`} />
+                      : <Dot on={on} label={`${row.label}, ${DAYS[i]}: ${on ? 'yes' : moods[i].logged ? 'no' : 'not logged'}`} />}
                   </td>
                 ))}
               </tr>

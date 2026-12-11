@@ -141,3 +141,12 @@ describe('names typed in local-only fields are hidden everywhere in the export',
     expect(buildPrompt(payload)).not.toMatch(/Ravi|Suresh|Meera/)
   })
 })
+
+describe('short nights on Sunday', () => {
+  it('weekStats marks minimal nights so charts show them as short, not missed', async () => {
+    const { weekStats } = await import('../../src/utils/sunday/weekExport.js')
+    const c = { id: '2026-W49', nights: DAYS.map((d, i) => nightFromEntry(d, i === 0 ? closed('2026-11-30', { minimal: true, mood: 'heavy' }) : null)) }
+    expect(weekStats(c).moods[0]).toMatchObject({ logged: true, minimal: true })
+    expect(weekStats(c).moods[1]).toMatchObject({ logged: false, minimal: false })
+  })
+})

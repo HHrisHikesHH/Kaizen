@@ -203,7 +203,7 @@ export function weekStats(collected, oneThingDone = {}) {
   return {
     nightsLogged: nights.filter((n) => n.logged).length,
     shortNights: nights.filter((n) => n.minimal).length,
-    moods: nights.map((n) => ({ day: n.day, logged: n.logged, mood: n.logged ? n.mood : '' })),
+    moods: nights.map((n) => ({ day: n.day, logged: n.logged, minimal: !!n.minimal, mood: n.logged ? n.mood : '' })),
     tend,
     oneThings,
     oneThingsDone: oneThings.filter((t) => t.done === true).length,
