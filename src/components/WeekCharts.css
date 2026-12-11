@@ -114,3 +114,24 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.week-chart__sub { font-family: var(--font-body); font-size: 0.95rem; color: var(--color-muted); }
+/* A slip: dashed ring, same ink as everything else. Never red. */
+.week-chart__dot--slip { border-style: dashed; border-color: var(--color-parchment); background: transparent; }
+.week-chart__notes { margin-top: 0.75rem; }
+.week-chart__notes-title { color: var(--color-muted); font-size: 0.9rem; margin-bottom: 0.35rem; }
+.week-chart__notes ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; color: var(--color-parchment); }
+
+.week-chart__bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; align-items: end; }
+.week-chart__bar-col { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.week-chart__bar-track { width: 100%; height: 80px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid rgba(107, 93, 79, 0.35); }
+.week-chart__bar { width: 55%; max-width: 28px; background: var(--color-gold); border-radius: 4px 4px 0 0; }
+.week-chart__bar-value { font-size: 0.85rem; color: var(--color-parchment); }
+.week-chart__bar-day { font-size: 0.8rem; color: var(--color-muted); }
+
+.week-chart__bedtimes { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+.week-chart__bedtimes li { display: grid; grid-template-columns: 2.5rem 1fr 3.25rem; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+.week-chart__time-track { position: relative; height: 14px; border-bottom: 1px solid rgba(107, 93, 79, 0.25); }
+.week-chart__time-dot { position: absolute; top: 1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--color-gold); }
+.week-chart__time-value { color: var(--color-parchment); text-align: right; }
+.week-chart__time-track--axis { border: none; display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-muted); height: auto; }

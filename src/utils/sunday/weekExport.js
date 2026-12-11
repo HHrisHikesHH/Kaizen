@@ -10,7 +10,9 @@ import { readDailyEntry } from '../dailyEntry'
 import { readWeekPlan } from '../weekPlanStore'
 import { getDatesForWeek, toDateString } from '../dateHelpers'
 import { questionBank } from '../nightQuestions'
-import { redactText } from './redact'
+import { redactText, knownNames } from './redact'
+import { normalisePrecepts } from '../precepts'
+import { normalisePeople, validBedtime, parseMinutes } from '../entryFields'
 
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const FULL_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -33,6 +35,7 @@ export function nightFromEntry(day, entry, intentions = []) {
   const tend = {}
   TEND_KEYS.forEach(({ key }) => { tend[key] = !!entry?.habits?.[key]?.logged })
   const tomorrow = entry?.tomorrow || {}
+  const people = normalisePeople(entry?.people)
   return {
     day,
     logged,
@@ -46,6 +49,16 @@ export function nightFromEntry(day, entry, intentions = []) {
     ifThen: str(tomorrow.ifCue) && str(tomorrow.thenAction)
       ? `If ${str(tomorrow.ifCue)}, then ${str(tomorrow.thenAction)}`
       : '',
+    // Added with the precepts, people line and Tend additions. Absent = not recorded.
+    precepts: normalisePrecepts(entry?.precepts),
+    minutesSat: entry?.habits?.meditation?.logged ? parseMinutes(entry.habits.meditation.minutes) : 0,
+    section: str(entry?.habits?.reading?.section),
+    strength: entry?.strength === true,
+    bedtime: validBedtime(entry?.bedtime),
+    helped: str(people.helped),
+    phoneAway: people.phoneAway,
+    withName: str(people.with), // local only
+    preceptNotes: Object.values(normalisePrecepts(entry?.precepts) || {}).map((p) => str(p.note)).filter(Boolean), // local only
     intentions: (intentions || [])
       .filter((i) => str(i?.text))
       .map((i) => ({ text: str(i.text), done: !!i.complete })),
@@ -79,10 +92,20 @@ export function weekTexts(collected) {
  * `oneThingDone` maps the day a one-thing was set to true/false/undefined
  * (the person answers on the review screen; the thing set on Monday is for Tuesday).
  */
+/** Names typed in local-only fields; hidden automatically in the export. */
+export function weekKnownNames(collected) {
+  const nights = collected.nights.filter((n) => n.logged)
+  return knownNames({
+    nameFields: nights.flatMap((n) => [n.withName, n.helped]),
+    otherTexts: nights.flatMap((n) => n.preceptNotes || []),
+  })
+}
+
 export function buildExport(collected, { hideWords = [], oneThingDone = {} } = {}) {
   const totals = { email: 0, link: 0, handle: 0, number: 0, name: 0 }
+  const allHidden = [...hideWords, ...weekKnownNames(collected)]
   const clean = (t) => {
-    const r = redactText(t, hideWords)
+    const r = redactText(t, allHidden)
     Object.keys(totals).forEach((k) => { totals[k] += r.counts[k] })
     return r.text
   }
@@ -103,6 +126,14 @@ export function buildExport(collected, { hideWords = [], oneThingDone = {} } = {
       if (n.ifThen) out.ifThen = clean(n.ifThen)
       if (typeof oneThingDone[n.day] === 'boolean') out.oneThingDone = oneThingDone[n.day]
     }
+    // Counts and flags only: precept notes, who was helped and who with never leave the device.
+    if (n.precepts) out.preceptsSlipped = Object.values(n.precepts).filter((p) => !p.kept).length
+    if (n.minutesSat) out.minutesSat = n.minutesSat
+    if (n.section) out.readSomething = true
+    if (n.strength) out.strength = true
+    if (n.bedtime) out.bedtime = n.bedtime
+    if (n.helped) out.helpedSomeone = true
+    if (typeof n.phoneAway === 'boolean') out.phoneAwayTime = n.phoneAway
     if (n.intentions.length) out.intentions = n.intentions.map((i) => ({ text: clean(i.text), done: i.done }))
     return out
   })
@@ -147,6 +178,7 @@ export function buildPrompt(payload) {
     `- themes: up to ${MAX_THEMES} things that recur in "threeGood" and "reflection"; "days" lists where each appears (Mon to Sat).`,
     `- patterns: up to ${MAX_PATTERNS} links between mood, "tended", the one thing for the next day and intentions.`,
     `- gaps: up to ${MAX_GAPS} things intended but missed, stated neutrally.`,
+    '- Optional per-night fields: preceptsSlipped (0-5), minutesSat, readSomething, strength, bedtime (24h), helpedSomeone, phoneAwayTime. Missing means not recorded, not "no". Never grade or total them as a score.',
     `- questionIds: 1 to ${MAX_QUESTIONS} ids from the list below that fit next week best. Use ids only, never write new questions.`,
     '',
     'QUESTION LIST',
@@ -171,7 +203,7 @@ export function weekStats(collected, oneThingDone = {}) {
   return {
     nightsLogged: nights.filter((n) => n.logged).length,
     shortNights: nights.filter((n) => n.minimal).length,
-    moods: nights.map((n) => ({ day: n.day, logged: n.logged, mood: n.logged ? n.mood : '' })),
+    moods: nights.map((n) => ({ day: n.day, logged: n.logged, minimal: !!n.minimal, mood: n.logged ? n.mood : '' })),
     tend,
     oneThings,
     oneThingsDone: oneThings.filter((t) => t.done === true).length,
